@@ -1,9 +1,11 @@
 /** Shared copy for FDE labs (Todo, tutor) and assignments (Customer support ticketing system, solo). */
 
-export const BADGE_LAB = 'Todo · Tutored lab'
+export const BADGE_LAB = 'Ticketing · Tutored lab'
+export const BADGE_LAB_TODO = 'Todo · Tutored lab'
 export const BADGE_FOUNDATION = 'Foundation · Lab'
 export const BADGE_FOUNDATION_ASSIGNMENT = 'Foundation · Assignment'
-export const BADGE_ASSIGNMENT = 'Customer support ticketing system · On your own'
+export const BADGE_ASSIGNMENT = 'Ticketing · On your own'
+export const BADGE_ASSIGNMENT_TASK = 'Ticketing · Task steps'
 /** @deprecated use BADGE_LAB or BADGE_ASSIGNMENT */
 export const BADGE_LABEL = BADGE_LAB
 
@@ -14,7 +16,7 @@ export const TUTOR_START =
   'Work **with your tutor**. One prompt at a time. Read **What you will do**, copy the prompt, match the **acceptance criteria**. If something breaks, open **Troubleshooting** and paste the fix prompt.'
 
 export const ASSIGNMENT_START =
-  'You are **on your own** (no tutor). Read **Skills from the lab** and **What you will do**, then copy each prompt into your AI tool. Build in **your Customer support ticketing system repo**. Match **acceptance criteria**; use **Troubleshooting** if stuck.'
+  'You are **on your own** (no tutor). Follow the numbered steps below. Use the files and app you built in the labs for this stage. Match **acceptance criteria**; ask your tutor if blocked.'
 
 /** Hide generic opener when the exercise panel already explains the loop. */
 export function stripGenericBeforeYouStart(text) {
@@ -61,9 +63,9 @@ export const TODO_CONTEXT = `## Todo app (practice project)
 - Stack: Python 3.11 FastAPI, SQLite, optional Vite React UI`
 
 /** First prompt in a customer support ticketing system assignment only — keep short. */
-export const ASK_IT_CONTEXT = `## Customer support ticketing system (your assignment)
-- Retail IT helper: RAG on FAQs, POST /ask, POST /triage, staff vs admin RBAC
-- Build in your own repo; submit artifacts to your tutor`
+export const ASK_IT_CONTEXT = `## Customer support ticketing system (assignment)
+- Retail IT ticketing: staff vs admin, ticket lifecycle
+- Extend artifacts from your labs; submit to your tutor`
 
 export const AUDIENCE_BEGINNER = `Write for a beginner. Short sentences.`
 

@@ -167,38 +167,6 @@
       ]
     }
   },
-  "development-backend/lab-4-application-skeleton": {
-    "summary": "Tutored lab: Todo FastAPI backend with task schemas and SQLite (panel below).",
-    "sections": [
-      {
-        "heading": "Overview",
-        "body": "- Reads in this stage = Customer support ticketing system API and data design (customer language). - This lab = Todo main.py and models with your tutor."
-      }
-    ],
-    "typeExtras": {
-      "objectives": [
-        "Generate a minimal FastAPI Todo backend with GET /tasks and POST /tasks from prompts.",
-        "Prove the API works with curl smoke tests, not only by reading code.",
-        "Fix import, routing, and validation issues with small targeted prompts."
-      ]
-    }
-  },
-  "development-frontend/lab-5-connect-rag-and-test": {
-    "summary": "Add task works in the browser against your Todo API.",
-    "sections": [
-      {
-        "heading": "Overview",
-        "body": "Add task works in the browser against your Todo API."
-      }
-    ],
-    "typeExtras": {
-      "objectives": [
-        "Connect a React Todo UI to your FastAPI backend with fetch calls.",
-        "Resolve CORS and empty-list bugs using browser errors and fix prompts.",
-        "Apply the same front-to-back integration steps on Customer support ticketing system later."
-      ]
-    }
-  },
   "development-frontend/review-and-assignment-brief-session-5": {
     "summary": "Review failed cases and identify whether the cause is data, retrieval, permissions or generation.",
     "sections": [

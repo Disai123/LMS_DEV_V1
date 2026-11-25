@@ -67,22 +67,6 @@
       ]
     }
   },
-  "fde-sdlc-architecture-solution/lab-3-diagram-tags-cost-and-adr": {
-    "summary": "Tutored lab: ARCHITECTURE.md for Todo + ADR-001.",
-    "sections": [
-      {
-        "heading": "Overview",
-        "body": "Reads cover Customer support ticketing system system design. This lab writes Todo architecture with your tutor."
-      }
-    ],
-    "typeExtras": {
-      "objectives": [
-        "Sketch Todo as React → FastAPI → SQLite with labeled API routes.",
-        "Record an ADR that explains one real decision (e.g. auth deferred in v1).",
-        "List components and data flow before writing production code."
-      ]
-    }
-  },
   "fde-sdlc-architecture-solution/update-the-architecture-pack": {
     "summary": "Update the architecture pack and list three implementation tasks in priority order for the development slice.",
     "sections": [

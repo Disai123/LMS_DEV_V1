@@ -46,6 +46,7 @@ export default function FdeItemPage() {
     'development-backend',
     'development-frontend',
     'deployment',
+    'cloud-deployment',
     'enterprise-ai-fde',
   ])
   const capstoneStage = stageSlug === 'capstone-fde'
@@ -93,20 +94,15 @@ export default function FdeItemPage() {
           >
             {TYPE_LABEL[item.type]}
           </span>
-          {stageSlug !== 'capstone-fde' && (
-            <>
-              <span aria-hidden className="opacity-50">·</span>
-              <span className="tabular-nums">{item.minutes} min</span>
-            </>
-          )}
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight mb-5">{item.title}</h1>
 
-        {content && (
+        {content && exercise?.type !== 'assignment-task' && (
           <FdeItemBody
             content={content}
             itemType={item.type}
             minimalPractise={item.type === 'lab'}
+            labOverviewOverride={item.type === 'lab' ? exercise?.labContext : null}
             hideLabDeliverables={foundationPractise || (item.type === 'lab' && customerStageSlugs.has(stageSlug))}
             hideCheckpointQuestions={hideItemExtras}
           />
@@ -117,7 +113,12 @@ export default function FdeItemPage() {
         )}
 
         {exercise && (
-          <ExerciseBlock exercise={exercise} accentColor={stage.color} compactLabPanel={item.type === 'lab'} />
+          <ExerciseBlock
+            exercise={exercise}
+            accentColor={stage.color}
+            compactLabPanel={item.type === 'lab'}
+            assignmentTaskExpanded={item.type === 'assignment'}
+          />
         )}
 
         <div className="mt-10 pt-6 border-t border-[var(--fde-bd)] flex flex-wrap gap-3 items-center">

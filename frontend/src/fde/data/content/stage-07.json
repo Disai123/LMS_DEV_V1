@@ -39,22 +39,6 @@
       }
     ]
   },
-  "deployment/lab-6-poc-hardening": {
-    "summary": "Tutored lab: Todo — local, Docker, Render POC (four steps).",
-    "sections": [
-      {
-        "heading": "Overview",
-        "body": "Development Labs 11–12 complete. Docker Desktop running. Open the Lab panel at the bottom of this page for prompts and checkpoints."
-      }
-    ],
-    "typeExtras": {
-      "objectives": [
-        "Run Todo locally from steps you can hand to another developer.",
-        "Prove Docker with hello-world, then run the app with docker compose.",
-        "Fix port, engine, and DATABASE_URL issues common in real deploys."
-      ]
-    }
-  },
   "deployment/pilot-feedback-and-triage": {
     "summary": "How to run three pilot sessions and turn feedback into a fix list.",
     "sections": [
@@ -78,7 +62,7 @@
     "sections": [
       {
         "heading": "Skills from Todo Lab 13",
-        "body": "Same sequence you did with your tutor—now for Customer support ticketing system in your repo. Prompts are in the Assignment panel at the bottom of this page."
+        "body": "Same sequence you did with your tutor—now apply it to your ticketing app from the labs. Prompts are in the Assignment panel at the bottom of this page."
       }
     ],
     "typeExtras": {
@@ -113,7 +97,7 @@
     "sections": [
       {
         "heading": "Overview",
-        "body": "- **Production configuration** — stricter than POC (no debug flags in public URLs).\n- **Build and start** — how Render (or AWS) builds your repo and starts the API.\n- **Environment variables** — API keys and DB URLs live in the dashboard, not in Git.\n- **Dependencies** — database, model API, static frontend.\n- **Rollback** — how to return to the last good deploy if something fails."
+        "body": "- **Production configuration** — stricter than POC (no debug flags in public URLs).\n- **Build and start** — how Render (or AWS) builds your project and starts the API.\n- **Environment variables** — API keys and DB URLs live in the dashboard, not in Git.\n- **Dependencies** — database, model API, static frontend.\n- **Rollback** — how to return to the last good deploy if something fails."
       }
     ],
     "typeExtras": {

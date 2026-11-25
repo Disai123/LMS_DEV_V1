@@ -69,19 +69,6 @@ export default function StageSection({ stage, index }) {
         ))}
       </ul>
 
-      <p className="text-xs text-[var(--fde-mut)] mt-4 mb-0">
-        {stage.slug === 'capstone-fde' ? (
-          <>
-            <strong className="text-[var(--fde-tx)]">Section 3:</strong> One e-commerce Fullstack Agentic RAG capstone — four modules.
-          </>
-        ) : (
-          <>
-            <strong className="text-[var(--fde-tx)]">Practise:</strong> Lab = Todo with tutor · Assignment = Customer support ticketing system
-            on your own · Capstone = e-commerce (Stage 10)
-          </>
-        )}
-      </p>
-
       {readSections?.length > 0 &&
         readSections.map((sec) => (
           <ReadSectionList

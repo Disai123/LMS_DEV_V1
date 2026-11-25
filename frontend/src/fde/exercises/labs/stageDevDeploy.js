@@ -1,325 +1,223 @@
-import { GLOSSARY_COMMON, GLOSSARY_DOCKER, TUTOR_START, troubleshootingEntry } from '../labShared'
+﻿import { GLOSSARY_COMMON, GLOSSARY_DOCKER, TUTOR_START, troubleshootingEntry } from '../labShared'
+import {
+  PROMPT_TICKETING_FE_LOGIN,
+  PROMPT_TICKETING_FE,
+  PROMPT_TICKETING_BE,
+  PROMPT_TICKETING_BE_CORS,
+  PROMPT_TICKETING_DEPLOY_LOCAL,
+  PROMPT_TICKETING_DEPLOY_RENDER,
+  PROMPT_TICKETING_DEPLOY_PROD,
+  FIX_TICKETING_FE_CORS,
+  FIX_TICKETING_BE_422,
+} from './promptTicketing'
+
+const labBase = (extra) => ({
+  track: 'ticketing',
+  type: 'prompt-lab',
+  beforeYouStart: TUTOR_START,
+  glossary: GLOSSARY_COMMON,
+  ...extra,
+})
 
 export const stageDevDeployLabs = {
-  'development-backend/lab-4-application-skeleton': {
-    track: 'todo',
-    type: 'prompt-lab',
-    title: 'Lab 11: Todo FastAPI backend',
-    duration: '100 min',
-    prerequisites: ['Architecture lab'],
-    beforeYouStart: TUTOR_START,
-    glossary: GLOSSARY_COMMON,
+  'development-frontend/lab-5-react-shell': labBase({
+    title: 'Lab 11a: Website sign-in (no server yet)',
+    prerequisites: ['Lab 10b'],
     labContext:
-      'You will generate a minimal Todo API with two task endpoints (GET /tasks and POST /tasks), prove it with curl, then open the SQLite file to see the stored tasks.',
+      'Create the website and a sign-in page only. Any email and password that are not blank count as signed in. Follow HOW-TO-RUN.md with your tutor: npm install, then npm run dev.',
     whatYouLearn: [
-    'Generate a minimal FastAPI Todo backend with GET /tasks and POST /tasks from prompts.',
-    'Prove the API works with curl smoke tests, not only by reading code.',
-    'Fix import, routing, and validation issues with small targeted prompts.',
-    'Carry the same backend skeleton approach to Customer support ticketing system in the assignment.',
-  ],
+      'npm install downloads the tools. npm run dev opens the site in your browser.',
+      'There is no server yet. Sign-in is only remembered in the page.',
+    ],
     prompts: [
-      {
-        step: 1,
-        label: 'Backend',
-        whereToRun: 'AI tool',
-        prompt: `## Context
-This step generates a minimal Todo API with two task endpoints, then proves it with curl.
-
-## Task
-Create a minimal FastAPI Todo backend in main.py with GET /tasks and POST /tasks, Pydantic models and SQLite storage in a table named tasks. POST /tasks returns the created task with status 201.
-
-## Outcome
-- How to start the server.
-- curl GET /tasks returns the list of tasks.
-- curl POST /tasks creates a task.`,
-      },
-      {
-        step: 2,
-        label: 'curl smoke tests',
-        whereToRun: 'AI tool',
-        prompt: `## Context
-A running Todo API needs quick proof that it works.
-
-## Task
-Give 2 curl commands: POST /tasks with a title, and GET /tasks. Give each for Mac/Linux and for Windows PowerShell (curl.exe).
-
-## Outcome
-- One line per command.
-- Expected HTTP status for each.`,
-      },
-    ],
+      { step: 1, label: 'Sign-in page and how to run it', whereToRun: 'AI tool', prompt: PROMPT_TICKETING_FE_LOGIN },
+    ],
     acceptanceCriteria: [
-      'GET /tasks returns 200 with the list of tasks.',
-      'POST /tasks creates a task and returns 201.',
-      'Bad input returns 422 with a clear error.',
-      'The created task shows as a row in the tasks table in DB Browser for SQLite.',
+      'HOW-TO-RUN.md lists npm install and npm run dev',
+      'Sign-in with a non-empty email and password shows the placeholder page',
+    ],
+    troubleshooting: [],
+  }),
+
+  'development-frontend/lab-5-mock-list-create': labBase({
+    title: 'Lab 11b: Ticket list and create (fake data)',
+    prerequisites: ['Lab 11a'],
+    labContext:
+      'After sign-in, show a ticket list that starts with one fake ticket (Printer jam). The Create button adds a row on the page. Data is not saved on a server yet â€” that is the next stage.',
+    whatYouLearn: [
+      'Fake data means the tickets live in the browser until you refresh (they may disappear â€” that is expected until Lab 12).',
+      'Field names must be title, description, and status, matching architecture.md.',
+    ],
+    prompts: [
+      { step: 1, label: 'List and create form', whereToRun: 'AI tool', prompt: PROMPT_TICKETING_FE },
+    ],
+    acceptanceCriteria: [
+      'Printer jam is visible after sign-in',
+      'A new ticket appears on the list',
+      'Blank title shows "Please enter a title"',
     ],
     troubleshooting: [
       troubleshootingEntry(
-        'GET /tasks returns 404',
-        'Tasks route missing or not registered.',
-        'Wrong route path.',
-        'Ensure GET /tasks is registered on the FastAPI app instance.',
-      ),
-      troubleshootingEntry(
-        'POST /tasks returns 422',
-        'Body does not match the model.',
-        'Missing title field.',
-        'Show one valid JSON body and the smallest model or handler fix.',
-      ),
-      troubleshootingEntry(
-        'uvicorn fails on import',
-        'Python cannot load the app.',
-        'Syntax or missing package.',
-        'Here is the traceback: <paste>. Fix only what breaks import.',
+        'The list is blank or the page shows a red error',
+        'The page tried to call a server that is not running, or the fake list was not added.',
+        'Code calls localhost:8000 too early.',
+        FIX_TICKETING_FE_CORS,
       ),
     ],
-  },
+  }),
 
-  'development-frontend/lab-5-connect-rag-and-test': {
-    track: 'todo',
+  'development-backend/lab-4-fastapi-core': labBase({
+    title: 'Lab 12a: Server that stores tickets',
+    prerequisites: ['Lab 11b'],
+    labContext:
+      'Build the Python server. Open http://localhost:8000/health in the browser and look for {"status":"ok"}. Then create a ticket with curl (your tutor will show the first command). The website is not connected yet.',
+    whatYouLearn: [
+      'The server answers addresses like /health and /tickets.',
+      'SQLite is one file (tickets.db) that keeps the rows.',
+      '201 means "created". 422 means "the JSON was wrong".',
+    ],
+    prompts: [
+      { step: 1, label: 'Server, run steps, and curl', whereToRun: 'AI tool', prompt: PROMPT_TICKETING_BE },
+    ],
+    acceptanceCriteria: [
+      'HOW-TO-RUN-API.md has Windows and Mac steps',
+      '/health shows ok in the browser',
+      'A ticket created with curl shows up on GET /tickets',
+    ],
+    troubleshooting: [
+      troubleshootingEntry(
+        'Create returns 422',
+        'The JSON field names do not match title and description.',
+        'The body was empty or used the wrong names.',
+        FIX_TICKETING_BE_422,
+      ),
+    ],
+  }),
+
+  'development-backend/lab-4-cors-and-smoke': labBase({
+    title: 'Lab 12b: Connect the website to the server',
+    prerequisites: ['Lab 12a'],
+    labContext:
+      'The site is on port 5173 and the server is on port 8000. Tell the server to allow the site (CORS), then load and create tickets from the page. After a refresh, the ticket should still be there.',
+    whatYouLearn: [
+      'CORS is the server saying "this website is allowed to call me".',
+      'VITE_API_URL is the server address, stored in a .env file, not typed in many places.',
+    ],
+    prompts: [
+      { step: 1, label: 'Allow the website and use the real list', whereToRun: 'AI tool', prompt: PROMPT_TICKETING_BE_CORS },
+    ],
+    acceptanceCriteria: [
+      'The list loads from the server',
+      'A ticket you create is still there after refresh',
+    ],
+    troubleshooting: [],
+  }),
+
+  'deployment/lab-6-docker-compose': {
+    track: 'ticketing',
     type: 'prompt-lab',
-    title: 'Lab 12: Todo React UI',
-    duration: '100 min',
-    prerequisites: ['Lab 11'],
+    title: 'Lab 13a: Run API and website with Docker',
+    prerequisites: ['Lab 12b'],
     beforeYouStart: TUTOR_START,
-    glossary: GLOSSARY_COMMON,
-    labContext: 'Add task works in the browser against your Todo API.',
-    whatYouLearn: [
-    'Connect a React Todo UI to your FastAPI backend with fetch calls.',
-    'Resolve CORS and empty-list bugs using browser errors and fix prompts.',
-    'Apply the same front-to-back integration steps on Customer support ticketing system later.',
-    'Verify add-task and list-task flows end to end with a screenshot.',
-  ],
-    prompts: [
-      {
-        step: 1,
-        label: 'Build the React UI',
-        whereToRun: 'AI tool',
-        prompt: `## Context
-The Todo API from Lab 11 runs at http://localhost:8000 with two routes: GET /tasks and POST /tasks. The UI is a new Vite + React project in a folder named todo-ui.
-
-## Task
-Create a simple task list page. On load, call GET /tasks and show every task title. An input and an Add button call POST /tasks with {"title": ...}, then reload the list. Read the API address from VITE_API_URL and fall back to http://localhost:8000. Show any request error on the page. No toggle or delete, since the API has no such routes.
-
-## Outcome
-npm run dev shows the page. Adding one task updates the list.`,
-      },
-    ],
-    acceptanceCriteria: [
-      'The UI loads tasks from the API.',
-      'Add task works end to end in the browser.',
-    ],
-    troubleshooting: [
-      troubleshootingEntry(
-        'CORS or Failed to fetch',
-        'The Lab 11 backend has no CORS setting yet.',
-        'Backend blocks cross-origin requests from the React dev server.',
-        'Run step 5 to configure CORSMiddleware on the backend for http://localhost:5173.',
-      ),
-      troubleshootingEntry(
-        'Tasks list stays empty',
-        'GET result not shown.',
-        'Backend is not running or wrong endpoint URL.',
-        'Confirm the backend is running and http://localhost:8000/tasks opens in the browser.',
-      ),
-      troubleshootingEntry(
-        'Add task does nothing',
-        'Add button click does not submit or fails silently.',
-        'Handler not wired or API request failed.',
-        'Check the browser console and the backend terminal for the error, then paste it into Antigravity.',
-      ),
-    ],
-  },
-
-  'deployment/lab-6-poc-hardening': {
-    track: 'todo',
-    type: 'prompt-lab',
-    title: 'Lab 13: Todo deploy — local, Docker, Render',
-    duration: '40 min',
-    prerequisites: ['Lab 12'],
-    beforeYouStart: `${TUTOR_START} Learn Docker hello-world before containerizing Todo.`,
     glossary: [...GLOSSARY_COMMON, ...GLOSSARY_DOCKER],
     labContext:
-      'You will run Todo on your laptop, then in Docker, then prepare a Render POC checklist—with tutor help when stuck.',
+      'Docker Desktop must say it is running. Ask the AI for the files, then follow HOW-TO-DOCKER.md: docker compose up --build. Open the URL it gives you. Check /health.',
     whatYouLearn: [
-    'Run Todo locally from steps you can hand to another developer.',
-    'Prove Docker with hello-world, then run the app with docker compose.',
-    'Fix port, engine, and DATABASE_URL issues common in real deploys.',
-    'Prepare Render POC config—the same path repeats on Customer support ticketing system in your…',
-  ],
+      'Docker runs the app in a box so the steps are the same on another computer.',
+      'compose up starts both the server and the website together.',
+    ],
     prompts: [
-      {
-        step: 1,
-        label: 'Local run',
-        whereToRun: 'AI tool',
-        prompt: `## Context
-Local run step in the deploy lab. Todo is a Python 3.11 FastAPI app with SQLite and an optional Vite React UI.
-
-## Task
-Write local run steps for Todo: start API and UI on a fresh laptop.
-
-## Outcome
-- Numbered steps
-- One verify command for /health and GET /tasks
-- What success looks like`,
-      },
-      {
-        step: 2,
-        label: 'Docker hello-world',
-        whereToRun: 'Terminal',
-        prompt: `## Context
-Docker Desktop is installed on Windows or Mac. Docker is checked with hello-world before Todo is containerized.
-
-## Task
-List commands to check Docker and run hello-world on Windows or Mac.
-
-## Outcome
-- docker --version
-- docker run hello-world
-- What you should see if it worked`,
-      },
-      {
-        step: 3,
-        label: 'Docker compose',
-        whereToRun: 'AI tool',
-        prompt: `## Context
-Containerize Todo so API and optional UI start together. The Todo monorepo has an API, an optional web app, and a database service.
-
-## Task
-Plan Docker setup for the Todo monorepo: API, optional web, database service.
-
-## Outcome
-- What each container does
-- How to start with docker compose
-- curl /health from outside`,
-      },
-      {
-        step: 4,
-        label: 'Render POC',
-        whereToRun: 'AI tool',
-        prompt: `## Context
-Prepare Todo for a Render POC deploy. The API exposes /health for the health check.
-
-## Task
-Draft Render POC config and a short deploy checklist for Todo.
-
-## Outcome
-- healthCheckPath /health
-- Env vars listed (no secrets in git)
-- 5-step deploy and smoke URL check`,
-      },
+      { step: 1, label: 'Docker files and how to start', whereToRun: 'AI tool', prompt: PROMPT_TICKETING_DEPLOY_LOCAL },
     ],
-    acceptanceCriteria: [
-      'Todo runs locally and in Docker.',
-      'You used at least one fix prompt from troubleshooting.',
-      'Render checklist completed or documented with tutor.',
-    ],
+    acceptanceCriteria: ['HOW-TO-DOCKER.md exists', 'docker compose up --build is written in that file', '/health returns ok'],
     troubleshooting: [
       troubleshootingEntry(
-        'Docker engine not running',
-        'Compose cannot start.',
-        'Docker Desktop stopped.',
-        'Give steps to start Docker Desktop, run hello-world, and what success looks like.',
-      ),
-      troubleshootingEntry(
-        'Port 8000 already in use',
-        'Another process holds the port.',
-        'Old uvicorn or container.',
-        'Show how to stop the old process or map API to port 8001.',
-      ),
-      troubleshootingEntry(
-        'DB connection to localhost:5432 fails in container',
-        'Wrong host inside compose.',
-        'DATABASE_URL uses localhost.',
-        'Use host postgres in DATABASE_URL and show depends_on for the database service.',
+        'Docker will not start',
+        'Docker Desktop is not running.',
+        'The engine is stopped.',
+        'Open Docker Desktop and wait until it says running. Then run: docker run hello-world. If that prints a hello message, try docker compose up --build again.',
       ),
     ],
   },
 
-  'deployment/lab-7a-production-deployment': {
-    track: 'todo',
+  'cloud-deployment/lab-6b-render-poc': {
+    track: 'ticketing',
     type: 'prompt-lab',
-    title: 'Lab 14: Todo production Render',
-    duration: '12 min',
-    prerequisites: ['Todo Render POC lab'],
+    title: 'Lab 13b: Checklist to put the app online',
+    prerequisites: ['Lab 13a'],
     beforeYouStart: TUTOR_START,
     glossary: GLOSSARY_COMMON,
     labContext:
-      'You will tighten Todo deploy settings for a pilot: secrets, CORS, and a production checklist including rollback.',
+      'Write deploy-checklist.md. This is a list of steps and setting names. Do not type real passwords into the file.',
     whatYouLearn: [
-    'Harden Render config: secrets outside git, explicit CORS origin, health checks.',
-    'Write a production checklist that includes rollback steps.',
-    'Spot POC shortcuts that are unsafe for real users.',
-    'Repeat this checklist pattern for Customer support ticketing system in the production assignment.',
-  ],
+      'An environment variable is a setting kept outside the code.',
+      'A smoke test is a short check: create one ticket and see it on the list.',
+    ],
     prompts: [
-      {
-        step: 1,
-        label: 'Production config',
-        whereToRun: 'AI tool',
-        prompt: `## Context
-Todo runs on Render from the Stage 7 POC. Deploy settings are tightened for a pilot: secrets, CORS, and a production checklist including rollback.
-
-## Task
-Upgrade Todo Render settings for pilot plus a production checklist (health, secrets, rollback).
-
-## Outcome
-- Secrets not in git
-- Exact frontend origin for CORS
-- Rollback steps numbered`,
-      },
+      { step: 1, label: 'Deploy checklist', whereToRun: 'AI tool', prompt: PROMPT_TICKETING_DEPLOY_RENDER },
     ],
-    acceptanceCriteria: [
-      'Secrets not in git',
-      'Exact FRONTEND_ORIGIN',
-      'Rollback steps',
-    ],
-    troubleshooting: [
-      troubleshootingEntry('API key in render.yaml', 'Secret in git.', 'Inlined value.', 'Remove key; note sync:false for secrets.'),
-      troubleshootingEntry('CORS wildcard', 'Too open.', 'Dev wildcard copied.', 'Set FRONTEND_ORIGIN to exact Todo web URL.'),
-      troubleshootingEntry('No rollback', 'On-call stuck.', 'Missing section.', 'Add 3 rollback steps to the production checklist.'),
-    ],
+    acceptanceCriteria: ['Six headings from the prompt are in the file', 'No real passwords', 'Smoke test is numbered'],
+    troubleshooting: [],
   },
 
-  'enterprise-ai-fde/lab-8a-observability-and-eval-evidence': {
-    track: 'todo',
-    type: 'prompt-lab',
-    title: 'Lab 15: Todo tracing (Langfuse)',
-    duration: '30 min',
-    prerequisites: ['Lab 14'],
-    beforeYouStart: TUTOR_START,
-    glossary: [...GLOSSARY_COMMON, { term: 'Langfuse', meaning: 'Trace and score LLM/API calls.' }],
+  'cloud-deployment/lab-7a-production-deployment': labBase({
+    title: 'Lab 14: Safer checklist for a real pilot',
+    prerequisites: ['Lab 13b'],
     labContext:
-      'You will plan how to trace Todo API requests (for example with Langfuse) without pasting your whole app.',
+      'Write production-checklist.md. Secrets stay in the host dashboard. The browser may call the API from one exact website address. Write 3 steps to go back if a deploy breaks.',
     whatYouLearn: [
-    'Define which Todo API spans you would trace (validation, DB write, etc.).',
-    'List Langfuse env vars and flush behavior without exposing secrets.',
-    'Connect tracing to debugging real latency and failure issues.',
-    'Scale the same observability plan to Customer support ticketing system in the enterprise stage.',
-  ],
+      'Rollback means returning to the last version that worked.',
+      'A star (*) in CORS is too open for a pilot.',
+    ],
+    prompts: [
+      { step: 1, label: 'Production checklist', whereToRun: 'AI tool', prompt: PROMPT_TICKETING_DEPLOY_PROD },
+    ],
+    acceptanceCriteria: ['Three rollback steps', 'CORS is one exact address', 'Secret values are not in the file'],
+    troubleshooting: [],
+  }),
+
+  'enterprise-ai-fde/lab-8a-observability-and-eval-evidence': {
+    track: 'ticketing',
+    type: 'prompt-lab',
+    title: 'Lab 15: See what the FAQ helper did (Langfuse)',
+    prerequisites: ['RAG integration assignment'],
+    beforeYouStart: TUTOR_START,
+    glossary: [
+      ...GLOSSARY_COMMON,
+      { term: 'Langfuse', meaning: 'A website that shows a timeline of what your AI call did.' },
+      { term: 'Span', meaning: 'One named step on that timeline, such as "search documents".' },
+    ],
+    labContext:
+      'After the FAQ helper exists, write a short plan (not the whole program) for recording three steps of POST /ask: search, write the answer, and total time. Never paste secret keys into the document.',
+    whatYouLearn: [
+      'A trace is the story of one question the user asked.',
+      'You list setting names (LANGFUSE_PUBLIC_KEY) but not the secret values.',
+    ],
     prompts: [
       {
         step: 1,
-        label: 'Tracing plan',
+        label: 'Tracing plan in plain words',
         whereToRun: 'AI tool',
-        prompt: `## Context
-A plan for tracing Todo API requests, for example with Langfuse. Only setup notes are needed, not the whole app.
+        prompt: `## The app
+Staff can ask an FAQ helper. POST /ask is the address that returns an answer.
+
+## What you are doing
+Write tracing-plan.md for a beginner. Langfuse is a dashboard that shows a timeline. A span is one step on that timeline.
 
 ## Task
-Describe how to trace Todo POST /tasks with Langfuse (spans: validate, db_write, total_ms)—setup notes only, not full app paste.
+Include these headings:
+- ## What we record (three spans: search_docs, write_answer, total_ms â€” explain each in one sentence)
+- ## Settings (list the environment variable NAMES only, never values)
+- ## How you know it worked (open the Langfuse site and find one question you asked)
+- ## Flush (one sentence: send the timeline before the program exits)
 
-## Outcome
-- Env vars to set
-- Mention flush before exit
-- What to see in the dashboard`,
+## Output
+- Four headings
+- No secret values
+- No paste of the whole application`,
       },
     ],
-    acceptanceCriteria: ['validate + db_write spans named', 'flush mentioned'],
-    troubleshooting: [
-      troubleshootingEntry('Empty dashboard', 'No events.', 'Missing keys or flush.', 'List LANGFUSE env vars and flush() before exit.'),
-      troubleshootingEntry('Full app pasted in doc', 'Too much code.', 'Open prompt.', 'Setup notes only—implement from bullets yourself.'),
-      troubleshootingEntry('/ask instead of /tasks', 'Wrong endpoint.', 'Customer support ticketing system habit.', 'Instrument POST /tasks only for Todo.'),
-    ],
+    acceptanceCriteria: ['Three span names explained', 'Setting names only', 'Flush is mentioned'],
+    troubleshooting: [],
   },
 }

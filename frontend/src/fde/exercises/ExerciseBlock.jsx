@@ -6,13 +6,18 @@ import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism'
 import {
   BADGE_LAB,
   BADGE_ASSIGNMENT,
+  BADGE_ASSIGNMENT_TASK,
   BADGE_FOUNDATION,
   BADGE_FOUNDATION_ASSIGNMENT,
   stripGenericBeforeYouStart,
 } from './labShared'
 
+function isAssignmentTask(exercise) {
+  return exercise?.type === 'assignment-task' || exercise?.taskOnly === true
+}
+
 function isAskItAssignment(exercise) {
-  return exercise?.track === 'assignment'
+  return exercise?.track === 'assignment' && !isAssignmentTask(exercise)
 }
 
 function isFoundationAssignment(exercise) {
@@ -20,7 +25,7 @@ function isFoundationAssignment(exercise) {
 }
 
 function isAssignment(exercise) {
-  return isAskItAssignment(exercise) || isFoundationAssignment(exercise)
+  return isAssignmentTask(exercise) || isAskItAssignment(exercise) || isFoundationAssignment(exercise)
 }
 
 function isFoundation(exercise) {
@@ -28,7 +33,7 @@ function isFoundation(exercise) {
 }
 
 function isTodo(exercise) {
-  return exercise?.track === 'todo'
+  return exercise?.track === 'todo' || exercise?.track === 'ticketing'
 }
 
 function usesCustomerPanel(exercise) {
@@ -38,6 +43,7 @@ function usesCustomerPanel(exercise) {
 
 function exerciseBadge(exercise) {
   if (isFoundationAssignment(exercise)) return BADGE_FOUNDATION_ASSIGNMENT
+  if (isAssignmentTask(exercise)) return BADGE_ASSIGNMENT_TASK
   if (isAskItAssignment(exercise)) return BADGE_ASSIGNMENT
   if (isFoundation(exercise)) return BADGE_FOUNDATION
   return BADGE_LAB
@@ -222,9 +228,8 @@ function LabMetaHeader({ exercise }) {
   const beforeExtra = stripGenericBeforeYouStart(exercise.beforeYouStart)
   return (
     <>
-      {(exercise.duration || exercise.prerequisites?.length > 0 || exercise.covers) && (
+      {(exercise.prerequisites?.length > 0 || exercise.covers) && (
         <div className="flex flex-wrap gap-3 mb-4 text-[0.85rem]" style={{ color: 'var(--fde-mut)' }}>
-          {exercise.duration && <span>⏱ {exercise.duration}</span>}
           {exercise.covers && <span>Covers: {exercise.covers}</span>}
           {exercise.prerequisites?.length > 0 && (
             <span>Prerequisites: {exercise.prerequisites.join(' · ')}</span>
@@ -449,6 +454,39 @@ function PromptLabExercise({ exercise, compactLabPanel = false }) {
   )
 }
 
+function ModuleChip({ exercise }) {
+  if (!exercise.moduleLabel) return null
+  return (
+    <div
+      className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full mb-4 border"
+      style={{ borderColor: '#f0b42966', color: '#f0b429', background: '#f0b42912' }}
+    >
+      Module: {exercise.moduleLabel}
+    </div>
+  )
+}
+
+function AssignmentTaskExercise({ exercise }) {
+  return (
+    <div className="space-y-5">
+      <ModuleChip exercise={exercise} />
+      {exercise.steps?.length > 0 && (
+        <div>
+          <h4
+            className="text-[10px] font-semibold uppercase tracking-widest mb-2"
+            style={{ color: 'var(--fde-mut)' }}
+          >
+            Steps
+          </h4>
+          <StepList steps={exercise.steps} />
+        </div>
+      )}
+      {exercise.deliverable && <InfoRow label="Deliverable">{exercise.deliverable}</InfoRow>}
+      <AcceptanceChecklist items={exercise.acceptanceCriteria} />
+    </div>
+  )
+}
+
 function ConceptExercise({ exercise }) {
   const assignment = isAssignment(exercise)
   const snippet = !assignment && (exercise.conceptSnippet || exercise.code)
@@ -621,11 +659,19 @@ function CodeExercise({ exercise }) {
 }
 
 function renderExerciseBody(exercise, compactLabPanel) {
+  if (isAssignmentTask(exercise)) {
+    return <AssignmentTaskExercise exercise={exercise} />
+  }
   switch (exercise.type) {
     case 'prompt':
       return <PromptExercise exercise={exercise} />
     case 'prompt-lab':
-      return <PromptLabExercise exercise={exercise} compactLabPanel={compactLabPanel} />
+    case 'assignment-task':
+      return isAssignmentTask(exercise) ? (
+        <AssignmentTaskExercise exercise={exercise} />
+      ) : (
+        <PromptLabExercise exercise={exercise} compactLabPanel={compactLabPanel} />
+      )
     case 'concept':
       return <ConceptExercise exercise={exercise} />
     case 'code':
@@ -635,10 +681,19 @@ function renderExerciseBody(exercise, compactLabPanel) {
   }
 }
 
-export default function ExerciseBlock({ exercise, accentColor, compactLabPanel = false }) {
-  const [open, setOpen] = useState(false)
+export default function ExerciseBlock({ exercise, accentColor, compactLabPanel = false, assignmentTaskExpanded = false }) {
+  const taskOnly = isAssignmentTask(exercise)
+  const [open, setOpen] = useState(taskOnly && assignmentTaskExpanded)
 
   if (!exercise) return null
+
+  if (taskOnly && assignmentTaskExpanded) {
+    return (
+      <div className="mt-8">
+        <AssignmentTaskExercise exercise={exercise} />
+      </div>
+    )
+  }
 
   return (
     <div

@@ -49,8 +49,7 @@ export default function ItemLink({ stageSlug, item, accent }) {
               {item.type === 'assignment' ? 'Assignment panel' : 'Lab panel'}
             </span>
           )}
-          {done && <span className="text-[#35d49a] mr-1.5">✓</span>}
-          {stageSlug !== 'capstone-fde' && <>{item.minutes} min</>}
+          {done && <span className="text-[#35d49a]">✓</span>}
         </span>
       </Link>
     </li>

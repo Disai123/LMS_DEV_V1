@@ -1,0 +1,132 @@
+{
+  "fde-sdlc-business-requirement/lab-1-discovery-questions": {
+    "summary": "Interview-style questions for retail IT ticketing—no BRD yet.",
+    "sections": [
+      {
+        "heading": "Overview",
+        "body": "You are only asking questions. You are not writing the requirements page yet.\n\nPaste the prompt into your AI chat. Save the answer as **discovery-questions.md**.\n\nYou need **10 questions** in four groups: Business, People who use it, Technology, Risks. Every question ends with **?**."
+      },
+      {
+        "heading": "Before the next lab",
+        "body": "Lab 8b turns these themes into a one-page BRD scoped to login, ticket list, and create ticket."
+      }
+    ]
+  },
+  "fde-sdlc-business-requirement/lab-1-brd-mvp": {
+    "summary": "One-page BRD v0.1: login, dashboard, create ticket.",
+    "sections": [
+      {
+        "heading": "Overview",
+        "body": "Use your discovery notes (or the tutor’s sample). Write **BRD.md** with fixed H2 sections and **FR-01..FR-03** for the MVP only—no roles module, no status workflow, no cancel/delete yet.\n\n**Output:** BRD.md v0.1."
+      }
+    ]
+  },
+  "fde-sdlc-ui-ux-solution/lab-2-ui-screens": {
+    "summary": "Text wireframes for the three MVP screens.",
+    "sections": [
+      {
+        "heading": "Overview",
+        "body": "Document **login**, **ticket dashboard**, and **create ticket** in **UI-brief.md** under a **Screens** section. Name primary buttons and fields; stay aligned to BRD v0.1.\n\nThis lab does **not** cover flows, empty states, or admin views."
+      }
+    ]
+  },
+  "fde-sdlc-ui-ux-solution/lab-2-flows-states": {
+    "summary": "Happy-path flow plus empty and error states.",
+    "sections": [
+      {
+        "heading": "Overview",
+        "body": "Extend **UI-brief.md** with **User flow**, **Empty states**, and **Error states**. Describe what happens when the queue is empty and when create validation fails.\n\nAssignments later add role-specific nav and cancel dialogs—do not add those here."
+      }
+    ]
+  },
+  "fde-sdlc-architecture-solution/lab-3-context-adr": {
+    "summary": "System context and ADR-001 (UI-first).",
+    "sections": [
+      {
+        "heading": "Overview",
+        "body": "Write **architecture.md** sections **Context diagram** and **ADR-001**. Show React (or static UI), API, and data store. Record why you build the **UI before** the live API.\n\nNo route tables yet—that is Lab 10b."
+      }
+    ]
+  },
+  "fde-sdlc-architecture-solution/lab-3-api-contract": {
+    "summary": "HTTP contract for GET/POST tickets and health.",
+    "sections": [
+      {
+        "heading": "Overview",
+        "body": "Add the **API contract** section: `GET /health`, `GET /tickets`, `POST /tickets` with JSON examples for list and create. This is what Labs 11–12 must implement.\n\nMatch field names to your UI brief and BRD."
+      }
+    ]
+  },
+  "development-frontend/lab-5-react-shell": {
+    "summary": "Vite + React login route with mock auth.",
+    "sections": [
+      {
+        "heading": "Overview",
+        "body": "Scaffold the app and a **login screen** only. Mock success sets a client-side “logged in” flag and routes to an empty dashboard placeholder.\n\n**No ticket list yet**—Lab 11b adds list and create using mock or stub data."
+      }
+    ]
+  },
+  "development-frontend/lab-5-mock-list-create": {
+    "summary": "Dashboard list and create against mock/stub data.",
+    "sections": [
+      {
+        "heading": "Overview",
+        "body": "Implement **ticket list** and **create ticket** on the dashboard. Use inline mock JSON or a stub file; field names must match **architecture.md**.\n\nBackend Lab 12 swaps the data source to a real API—keep component structure."
+      }
+    ]
+  },
+  "development-backend/lab-4-fastapi-core": {
+    "summary": "FastAPI + SQLite matching the contract.",
+    "sections": [
+      {
+        "heading": "Overview",
+        "body": "Implement **GET/POST /tickets**, **GET /health**, and Pydantic models exactly as in Lab 10b. Prove with **curl** before opening the browser.\n\n**No CORS yet**—Lab 12b connects your UI."
+      }
+    ]
+  },
+  "development-backend/lab-4-cors-and-smoke": {
+    "summary": "CORS for Vite dev server + end-to-end smoke.",
+    "sections": [
+      {
+        "heading": "Overview",
+        "body": "Add **CORSMiddleware** for your Vite origin. Point the UI env var at `http://localhost:8000` and verify list/create in the browser.\n\nDocument curl smoke commands for handoff."
+      }
+    ]
+  },
+  "deployment/lab-6-docker-compose": {
+    "summary": "Docker Compose runs API and built UI together.",
+    "sections": [
+      {
+        "heading": "Overview",
+        "body": "Containerize API and static UI. Services must reach each other on the compose network; document `docker compose up` and `curl /health` from the host.\n\nRender steps are Lab 13b."
+      }
+    ]
+  },
+  "deployment/lab-6b-render-poc": {
+    "summary": "Render POC checklist (env names, smoke URLs).",
+    "sections": [
+      {
+        "heading": "Overview",
+        "body": "Write **deploy-checklist.md**: build command, health path, env var **names** (no secret values), and smoke checks for `/health` and `/tickets` on the POC URL."
+      }
+    ]
+  },
+  "deployment/lab-7a-production-deployment": {
+    "summary": "Pilot hardening: secrets, CORS, rollback.",
+    "sections": [
+      {
+        "heading": "Overview",
+        "body": "Extend to **production-checklist.md**: secrets only in the host dashboard, explicit frontend origin for CORS, and **three numbered rollback steps**.\n\nDifferent from POC—tighten anything you left open for demos."
+      }
+    ]
+  },
+  "enterprise-ai-fde/lab-8a-observability-and-eval-evidence": {
+    "summary": "Langfuse trace plan for POST /ask on your ticketing app.",
+    "sections": [
+      {
+        "heading": "Overview",
+        "body": "After RAG integration, plan spans for **POST /ask** (retrieve, generate, latency). Setup notes only—env var names and flush behavior, not full app paste."
+      }
+    ]
+  }
+}

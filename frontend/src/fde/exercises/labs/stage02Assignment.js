@@ -15,7 +15,6 @@ export const stage02Assignment = {
     track: 'foundation-assignment',
     type: 'prompt-lab',
     title: 'Capstone: Integrated policy assistant',
-    duration: '60 min',
     deliverable: 'capstone.md',
     beforeYouStart: FOUNDATION_START,
     glossary: [

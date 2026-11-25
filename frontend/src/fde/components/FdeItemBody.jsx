@@ -34,6 +34,7 @@ export default function FdeItemBody({
   hideLabDeliverables = false,
   hideCheckpointQuestions = false,
   minimalPractise = false,
+  labOverviewOverride = null,
 }) {
   const extras = content.typeExtras || {}
   const isProject = itemType === 'project' || itemType === 'assignment' || itemType === 'capstone'
@@ -41,9 +42,12 @@ export default function FdeItemBody({
   if (minimalPractise && itemType === 'lab') {
     const overview =
       content.sections?.find((s) => /^overview$/i.test(s.heading)) || content.sections?.[0]
-    const body = overview?.body?.trim() || content.summary
+    const body = overview?.body?.trim() || labOverviewOverride?.trim() || content.summary
     return (
       <article className="text-[var(--fde-tx)]">
+        {content.summary && content.summary !== body && (
+          <p className="text-sm leading-relaxed text-[var(--fde-mut)] max-w-3xl m-0 mb-3">{content.summary}</p>
+        )}
         <h2 className="text-sm font-semibold tracking-tight m-0 mb-2 text-[var(--fde-tx)]">Overview</h2>
         <div className="fde-md text-sm leading-relaxed text-[var(--fde-mut)] max-w-3xl">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{body}</ReactMarkdown>

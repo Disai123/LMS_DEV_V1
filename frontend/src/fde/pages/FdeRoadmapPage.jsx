@@ -38,9 +38,10 @@ const CAPABILITY_STYLES = [
 ]
 
 const SECTION_STYLES = {
-  'Section 1': { color: '#35d49a', title: 'Foundations', icon: Code2 },
-  'Section 2': { color: '#a074ff', title: 'FDE SDLC delivery', icon: Users },
-  'Section 3': { color: '#27d3e0', title: 'Capstone', icon: Trophy },
+  'Section 1': { color: '#35d49a', title: 'Software engineering', icon: Code2 },
+  'Section 2': { color: '#a074ff', title: 'Ticketing SDLC', icon: Users },
+  'Section 3': { color: '#3aa6ff', title: 'AI + observability', icon: Brain },
+  'Section 4': { color: '#27d3e0', title: 'Capstone', icon: Trophy },
 }
 
 const LEARNING_MODES = [
@@ -54,13 +55,13 @@ const LEARNING_MODES = [
     icon: FlaskConical,
     color: '#35d49a',
     title: 'Lab · with tutor',
-    body: 'Guided Todo app labs with copy-ready AI prompts, checkpoints, and troubleshooting fixes.',
+    body: 'Two labs per SDLC stage—short prompts with your tutor—then module assignments as numbered steps.',
   },
   {
     icon: UserCheck,
     color: '#f0b429',
-    title: 'Assignment · solo',
-    body: 'Apply the same skills independently on the Customer support ticketing system engagement.',
+    title: 'Assignment · module steps',
+    body: 'Extend your lab artifacts with clear numbered tasks—roles, lifecycle, cancel/delete, priority (no prompt panel).',
   },
   {
     icon: Trophy,
@@ -199,18 +200,18 @@ export default function FdeRoadmapPage() {
         <FdeSectionHeader
           sectionIndex={2}
           label="The journey"
-          title="Three sections,"
+          title="Four sections,"
           emphasis="one path"
-          description="40 hours · 2 foundation stages · 7 customer-delivery stages · 1 capstone stage"
+          description="60 hours · one ticketing app through local Docker, AI, guardrails, and Render · then the capstone"
         />
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
           {sections.map(({ key, label, detail, style, stages }) => {
             const Icon = style.icon
             const hours = label.split('·')[1]?.trim() || ''
             return (
               <div
                 key={label}
-                className="fde-glow-card h-full min-h-[18rem] lg:h-[22rem] rounded-xl border border-[var(--fde-bd)] p-6 flex flex-col"
+                className="fde-glow-card h-full rounded-xl border border-[var(--fde-bd)] p-6 flex flex-col"
                 style={{
                   '--fde-accent': style.color,
                   background: `linear-gradient(160deg, ${style.color}1a 0%, var(--fde-card) 45%)`,
@@ -239,21 +240,22 @@ export default function FdeRoadmapPage() {
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--fde-mut)] mt-4 mb-2">
                   {stages.length} stage{stages.length === 1 ? '' : 's'}
                 </p>
-                <ul className="list-none p-0 m-0 flex flex-col gap-1.5 flex-1 min-h-0 overflow-y-auto content-start pr-1 fde-scrollbar">
+                <ul className="list-none p-0 m-0 flex flex-nowrap gap-1.5 overflow-x-auto fde-scrollbar -mx-1 px-1 pb-0.5">
                   {stages.map((s) => (
-                    <li key={s.slug}>
+                    <li key={s.slug} className="shrink-0">
                       <a
                         href={`#stage-${s.slug}`}
-                        className="flex items-center gap-2 text-xs font-medium rounded-lg border px-2.5 py-2 bg-[var(--fde-bg)] hover:text-[var(--fde-tx)] transition-colors"
+                        title={s.name}
+                        className="inline-flex items-center gap-1.5 text-[11px] font-medium rounded-lg border px-2 py-1.5 bg-[var(--fde-bg)] hover:text-[var(--fde-tx)] transition-colors whitespace-nowrap"
                         style={{ borderColor: `${s.color}44`, color: s.color }}
                       >
                         <span
-                          className="shrink-0 w-6 h-6 rounded-md flex items-center justify-center text-[10px] font-bold tabular-nums"
+                          className="shrink-0 w-5 h-5 rounded flex items-center justify-center text-[10px] font-bold tabular-nums"
                           style={{ background: `${s.color}22`, color: s.color }}
                         >
                           {s.index + 1}
                         </span>
-                        <span className="leading-snug text-[var(--fde-tx)]">{s.name}</span>
+                        <span className="text-[var(--fde-tx)]">{s.name}</span>
                       </a>
                     </li>
                   ))}

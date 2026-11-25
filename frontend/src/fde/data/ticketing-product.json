@@ -1,0 +1,43 @@
+{
+  "productName": "Customer support ticketing system",
+  "mvpLabScope": {
+    "brd": "Login, dashboard (ticket list), create ticket",
+    "ui": "Wireframes for login, dashboard, create ticket",
+    "architecture": "API contract + context diagram (UI-first)",
+    "frontend": "Login, list, create against mock/stub API",
+    "backend": "FastAPI matching contract: health, auth stub, GET/POST tickets",
+    "deployment": "Docker + Render POC wiring real API to existing UI"
+  },
+  "modules": {
+    "mod-roles-rbac": {
+      "label": "Roles and RBAC",
+      "summary": "Staff, store manager, IT admin; login flows; who sees which queues and actions."
+    },
+    "mod-lifecycle-status": {
+      "label": "Lifecycle and status",
+      "summary": "Open → in progress → resolved; transitions and audit notes."
+    },
+    "mod-cancel-soft-delete": {
+      "label": "Cancel and soft-delete",
+      "summary": "Staff cancel; admin soft-delete/archive; confirmations and permissions."
+    },
+    "mod-priority-category": {
+      "label": "Priority and category",
+      "summary": "Priorities, categories, filtering on list and detail."
+    }
+  },
+  "assignmentMatrix": [
+    { "stageSlug": "fde-sdlc-business-requirement", "moduleId": "mod-roles-rbac", "artifact": "brd" },
+    { "stageSlug": "fde-sdlc-business-requirement", "moduleId": "mod-lifecycle-status", "artifact": "brd" },
+    { "stageSlug": "fde-sdlc-ui-ux-solution", "moduleId": "mod-roles-rbac", "artifact": "wireframes" },
+    { "stageSlug": "fde-sdlc-ui-ux-solution", "moduleId": "mod-cancel-soft-delete", "artifact": "wireframes" },
+    { "stageSlug": "fde-sdlc-architecture-solution", "moduleId": "mod-lifecycle-status", "artifact": "architecture" },
+    { "stageSlug": "fde-sdlc-architecture-solution", "moduleId": "mod-priority-category", "artifact": "architecture" },
+    { "stageSlug": "development-frontend", "moduleId": "mod-priority-category", "artifact": "ui" },
+    { "stageSlug": "development-frontend", "moduleId": "mod-lifecycle-status", "artifact": "ui" },
+    { "stageSlug": "development-backend", "moduleId": "mod-roles-rbac", "artifact": "api" },
+    { "stageSlug": "development-backend", "moduleId": "mod-cancel-soft-delete", "artifact": "api" },
+    { "stageSlug": "deployment", "moduleId": "mod-roles-rbac", "artifact": "deploy" },
+    { "stageSlug": "deployment", "moduleId": "mod-lifecycle-status", "artifact": "deploy" }
+  ]
+}

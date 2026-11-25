@@ -44,7 +44,6 @@ export const stage02Labs = {
     track: 'foundation',
     type: 'prompt-lab',
     title: 'Lab 2A: Compare two models with an eval harness',
-    duration: '30 min',
     coversConcepts: ['Model evaluation', 'Latency and token cost', 'Default model selection'],
     relatedReads: ['Model landscape and selection', 'LLM evaluation, cost and safety'],
     prerequisites: ['Model landscape and selection', 'LLM evaluation, cost and safety'],
@@ -137,7 +136,6 @@ One line saying what changed.`,
     track: 'foundation',
     type: 'prompt-lab',
     title: 'Lab 2B: Extraction pipeline and tool-calling assistant',
-    duration: '30 min',
     coversConcepts: [
       'Structured JSON output',
       'Tool routing',
@@ -229,7 +227,6 @@ Reply with only the name of the file created and one line about what it does. Do
     track: 'foundation-assignment',
     type: 'prompt-lab',
     title: 'Assignment 2: Model recommendation',
-    duration: '75 min',
     prerequisites: [
       'Lab 2A: Compare two models with an eval harness',
       'Lab 2B: Extraction pipeline and tool-calling assistant',
@@ -354,7 +351,6 @@ Reply with only the name of the file changed and one line about what was added. 
     track: 'foundation',
     type: 'prompt-lab',
     title: 'Lab 3A: Ingest, chunk, and index a policy corpus',
-    duration: '30 min',
     coversConcepts: [
       'Document ingestion',
       'Chunking',
@@ -453,7 +449,6 @@ Reply with only the name of the file created and one line about what it does. Do
     track: 'foundation',
     type: 'prompt-lab',
     title: 'Lab 3B: Baseline cited RAG Q&A',
-    duration: '30 min',
     coversConcepts: [
       'Retrieve then generate',
       'Citations',
@@ -537,7 +532,6 @@ Reply with only the name of the file created and one line about what it does. Do
     track: 'foundation-assignment',
     type: 'prompt-lab',
     title: 'Assignment 3: Chunking comparison',
-    duration: '75 min',
     prerequisites: [
       'Lab 3A: Ingest, chunk, and index a policy corpus',
       'Lab 3B: Baseline cited RAG Q&A',
@@ -664,7 +658,6 @@ Reply with only the name of the file changed and one line about what changed. Do
     track: 'foundation',
     type: 'prompt-lab',
     title: 'Lab 4A: Add hybrid search and a reranker',
-    duration: '30 min',
     coversConcepts: [
       'BM25 keyword search',
       'Vector search',
@@ -755,7 +748,6 @@ Reply with only the name of the file created and one line about what it does. Do
     track: 'foundation',
     type: 'prompt-lab',
     title: 'Lab 4B: Diagnose and fix planted RAG failures',
-    duration: '30 min',
     coversConcepts: [
       'Four-layer RAG debug',
       'Data vs retrieval vs prompt vs model',
@@ -840,7 +832,6 @@ Reply with only the name of the file created and one line about what it does. Do
     track: 'foundation-assignment',
     type: 'prompt-lab',
     title: 'Assignment 4: RAG evaluation report',
-    duration: '90 min',
     prerequisites: [
       'Lab 4A: Add hybrid search and a reranker',
       'Lab 4B: Diagnose and fix planted RAG failures',
@@ -953,7 +944,6 @@ Reply with only the names of the files created or changed and one line about wha
     track: 'foundation',
     type: 'prompt-lab',
     title: 'Lab 5A: LangGraph agent with human approval',
-    duration: '30 min',
     coversConcepts: [
       'Agent state machine',
       'Human-in-the-loop',
@@ -1041,7 +1031,6 @@ Reply with only the name of the file created and one line about what it does. Do
     track: 'foundation',
     type: 'prompt-lab',
     title: 'Lab 5B: Agentic RAG mini-loop',
-    duration: '30 min',
     coversConcepts: [
       'Retrieval grading',
       'Query rewrite (once)',
@@ -1129,7 +1118,6 @@ Reply with only the name of the file created and one line about what it does. Do
     track: 'foundation-assignment',
     type: 'prompt-lab',
     title: 'Assignment 5: Choose a workflow or an agent',
-    duration: '60 min',
     prerequisites: [
       'Lab 5A: LangGraph agent with human approval',
       'Lab 5B: Agentic RAG mini-loop',
@@ -1225,7 +1213,6 @@ Reply with only the name of the file changed and one line about what was added. 
     track: 'foundation',
     type: 'prompt-lab',
     title: 'Lab 6: Red-team your agent and add guardrails',
-    duration: '30 min',
     coversConcepts: [
       'Prompt injection',
       'Guardrails',
@@ -1314,7 +1301,6 @@ Reply with only the names of the files changed or created and one line about wha
     track: 'foundation-assignment',
     type: 'prompt-lab',
     title: 'Assignment 6: Build a threat model for your agent',
-    duration: '75 min',
     prerequisites: ['Lab 6: Red-team your agent and add guardrails'],
     beforeYouStart: FOUNDATION_START,
     glossary: [
@@ -1431,7 +1417,6 @@ Reply with the failing test result, the passing test result and the names of the
     track: 'foundation',
     type: 'prompt-lab',
     title: 'Lab 7: Build an MCP server and connect it to your agent',
-    duration: '30 min',
     coversConcepts: ['MCP tools', 'Read-only resources', 'Input validation'],
     relatedReads: ['Model Context Protocol (MCP)'],
     prerequisites: ['Model Context Protocol (MCP)'],
@@ -1514,7 +1499,6 @@ Reply with only the names of the files created and one line about what each does
     track: 'foundation-assignment',
     type: 'prompt-lab',
     title: 'Assignment 7: Package and present your assistant',
-    duration: '150 min',
     prerequisites: [
       'Lab 7: Build an MCP server and connect it to your agent',
     ],

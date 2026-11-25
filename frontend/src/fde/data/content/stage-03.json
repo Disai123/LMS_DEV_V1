@@ -67,22 +67,6 @@
       ]
     }
   },
-  "fde-sdlc-business-requirement/lab-1-discovery-and-brd": {
-    "summary": "Tutored lab: discovery questions + BRD for the Todo app (practice before Customer support ticketing system).",
-    "sections": [
-      {
-        "heading": "Overview",
-        "body": "Reads above teach Customer support ticketing system discovery ideas. This lab writes discovery + BRD for Todo with your tutor."
-      }
-    ],
-    "typeExtras": {
-      "objectives": [
-        "Run structured discovery questions before you specify requirements.",
-        "Write a one-page Todo BRD with fixed headings reviewers can scan quickly.",
-        "Number functional requirements and user stories so they are testable."
-      ]
-    }
-  },
   "fde-sdlc-business-requirement/one-page-brd-and-discovery-questions": {
     "summary": "Create a one-page BRD and a discovery-question list. Include at least three measurable acceptance criteria and identify one risk or dependency.",
     "sections": [

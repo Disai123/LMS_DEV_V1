@@ -1,228 +1,136 @@
 import { TUTOR_START, GLOSSARY_COMMON, troubleshootingEntry } from '../labShared'
 import {
-  INTRO_TODO_LAB1,
-  INTRO_TODO_LAB2,
-  INTRO_TODO_LAB3,
-  PROMPT_TODO_DISCOVERY,
-  PROMPT_TODO_BRD,
-  PROMPT_TODO_UIUX,
-  PROMPT_TODO_ARCH,
-  FIX_TODO_BRD_SECTIONS,
-  FIX_TODO_BRD_FR,
-  FIX_TODO_UI_H2,
-  FIX_TODO_ARCH,
-} from './promptTodo'
+  PROMPT_TICKETING_DISCOVERY,
+  PROMPT_TICKETING_BRD,
+  PROMPT_TICKETING_UI_SCREENS,
+  PROMPT_TICKETING_UI_FLOWS,
+  PROMPT_TICKETING_ARCH_DIAGRAM,
+  PROMPT_TICKETING_ARCH_CONTRACT,
+  FIX_TICKETING_BRD_SECTIONS,
+  FIX_TICKETING_UI_SCREENS,
+  FIX_TICKETING_ARCH_ROUTES,
+} from './promptTicketing'
+
+const labBase = (extra) => ({
+  track: 'ticketing',
+  type: 'prompt-lab',
+  beforeYouStart: TUTOR_START,
+  glossary: GLOSSARY_COMMON,
+  ...extra,
+})
 
 export const stageSdlcLabs = {
-  'fde-sdlc-business-requirement/lab-1-discovery-and-brd': {
-    track: 'todo',
-    type: 'prompt-lab',
-    title: 'Lab 8: Todo discovery and BRD',
-    duration: '12 min',
-    prerequisites: ['AI Engineering foundation labs'],
-    beforeYouStart: TUTOR_START,
-    glossary: [
-      ...GLOSSARY_COMMON,
-      {
-        term: 'BRD',
-        meaning:
-          'Business Requirements Document: what to build and why for Todo in this lab.',
-      },
-    ],
+  'fde-sdlc-business-requirement/lab-1-discovery-questions': labBase({
+    title: 'Lab 8a: Discovery questions',
+    prerequisites: ['Software engineering foundations'],
     labContext:
-      'With your tutor, practice discovery and a one-page requirements doc for the small Todo app, not Customer support ticketing system yet.',
+      'Ask 10 simple questions before you write any requirements. Paste the prompt into your AI chat. Save the answer as discovery-questions.md. Do not write the BRD in this lab.',
     whatYouLearn: [
-    'Run structured discovery questions before you specify requirements.',
-    'Write a one-page Todo BRD with fixed headings reviewers can scan quickly.',
-    'Number functional requirements and user stories so they are testable.',
-    'Reuse the same BRD pattern on the Customer support ticketing system assignment without copying…',
-  ],
+      'What a discovery question is (you are learning the problem, not building yet).',
+      'How to group questions: business, people, technology, risks.',
+    ],
     prompts: [
-      {
-        step: 1,
-        label: 'Discovery questions',
-        whereToRun: 'AI tool',
-        prompt: `## Context
-This step is questions only. No BRD yet.
-
-## Task
-Write 12 open-ended discovery questions for the Todo app: 3 business, 3 technical, 3 users and 3 risks.
-
-## Outcome
-- Numbered list only.
-- Each question ends with a question mark.`,
-      },
-      {
-        step: 2,
-        label: 'Todo BRD',
-        whereToRun: 'AI tool',
-        prompt: `## Context
-This step turns the discovery questions into a one-page Todo BRD with fixed section headings.
-
-## Task
-Write a Todo BRD with these H2 sections: Overview, Functional Requirements, Non-Functional Requirements, User Stories and Conclusion.
-
-## Outcome
-- FR-01 through FR-05 for tasks: create, list, mark done, filter and delete.
-- At least 6 user stories.
-- Non-functional requirements in plain language.`,
-      },
+      { step: 1, label: 'Discovery', whereToRun: 'AI tool', prompt: PROMPT_TICKETING_DISCOVERY },
     ],
-    acceptanceCriteria: [
-      '12 discovery questions',
-      'FR-01 style requirements',
-      '6+ user stories',
+    acceptanceCriteria: ['10 numbered questions', 'Each ends with ?'],
+    troubleshooting: [],
+  }),
+
+  'fde-sdlc-business-requirement/lab-1-brd-mvp': labBase({
+    title: 'Lab 8b: BRD MVP (login, list, create)',
+    prerequisites: ['Lab 8a'],
+    labContext:
+      'Write BRD.md: a one-page list of what the app must do. Only sign-in, ticket list, and create ticket. Copy the AI answer into a file named BRD.md.',
+    whatYouLearn: [
+      'A BRD is a requirements page anyone can check later.',
+      'FR-01, FR-02, FR-03 are three testable sentences.',
+      'A user story starts with "As a …, I want …, so that …".',
     ],
+    prompts: [
+      { step: 1, label: 'BRD v0.1', whereToRun: 'AI tool', prompt: PROMPT_TICKETING_BRD },
+    ],
+    acceptanceCriteria: ['FR-01..FR-03', '4+ user stories'],
+    troubleshooting: [
+      troubleshootingEntry('Missing section', 'Wrong headings.', 'Skipped H2.', FIX_TICKETING_BRD_SECTIONS),
+    ],
+  }),
+
+  'fde-sdlc-ui-ux-solution/lab-2-ui-screens': labBase({
+    title: 'Lab 9a: UI screens (MVP)',
+    prerequisites: ['Lab 8b'],
+    labContext:
+      'Describe three screens in words and save them as UI-brief.md: Sign-in, Ticket list, Create ticket. You are not drawing pictures.',
+    whatYouLearn: [
+      'A screen description names the fields and the button.',
+      'This lab stops at the three screens. Empty and error messages are the next lab.',
+    ],
+    prompts: [
+      { step: 1, label: 'Three screens', whereToRun: 'AI tool', prompt: PROMPT_TICKETING_UI_SCREENS },
+    ],
+    acceptanceCriteria: ['File UI-brief.md exists', 'Three screens each name a button'],
     troubleshooting: [
       troubleshootingEntry(
-        'Missing BRD section',
-        'Wrong headings in BRD.',
-        'Model skipped required H2 section headings.',
-        'Rewrite the Todo BRD so it has exactly these H2 sections: Overview, Functional Requirements, Non-Functional Requirements, User Stories, Conclusion. Fill only missing sections.',
-      ),
-      troubleshootingEntry(
-        'Vague requirements',
-        'Requirements are not testable.',
-        'Missing numbered functional requirement identifiers.',
-        'Add numbered functional requirements FR-01 through FR-05 for Todo CRUD and filters, one sentence each.',
-      ),
-      troubleshootingEntry(
-        'Stories without acceptance criteria',
-        'User stories cannot be tested.',
-        'User story prompt was too thin or lacked detail.',
-        'For each user story, add 3 checkable acceptance bullets in plain language.',
+        'A screen is missing',
+        'The brief skipped sign-in, list, or create.',
+        'The answer was too short.',
+        FIX_TICKETING_UI_SCREENS,
       ),
     ],
-  },
+  }),
 
-  'fde-sdlc-ui-ux-solution/lab-2-wireframe-ask-it': {
-    track: 'todo',
-    type: 'prompt-lab',
-    title: 'Lab 9: Todo UI/UX brief',
-    duration: '12 min',
-    prerequisites: ['Todo BRD lab'],
-    beforeYouStart: TUTOR_START,
-    glossary: [
-      ...GLOSSARY_COMMON,
-      {
-        term: 'Wireframe',
-        meaning: 'Text layout of screens.',
-      },
-    ],
+  'fde-sdlc-ui-ux-solution/lab-2-flows-states': labBase({
+    title: 'Lab 9b: Flows and empty/error states',
+    prerequisites: ['Lab 9a'],
     labContext:
-      'You will describe how the Todo task list looks and flows (add task, mark done, empty state) in a short UI brief.',
+      'Add to the same UI-brief.md: the steps a person follows, what they see when there are no tickets, and what they see if they forget the title.',
     whatYouLearn: [
-    'Describe Todo screens (list, add, mark done) in a wireframe-style markdown brief.',
-    'Include empty and error states, not only the happy path.',
-    'Keep scope on the task-list app, with no chat or Customer support ticketing system flows in this…',
-    'Produce a UI spec you can mirror for Customer support ticketing system in the assignment.',
-  ],
+      'A user flow is a numbered path through the screens.',
+      'Empty state and error state are sentences the user can read on the page.',
+    ],
     prompts: [
-      {
-        step: 1,
-        label: 'UI brief',
-        whereToRun: 'AI tool',
-        prompt: `## Context
-This step describes how the Todo task list looks and flows (add task, mark done, empty state) in a short UI brief.
-
-## Task
-Write a Todo UI brief with these H2 sections: Overview, Design System, Task List Design, User Flow, Empty States and Conclusion.
-
-## Outcome
-- Text description of the list, add and mark-done screens.
-- Empty state when there are no tasks.
-- Error state example.`,
-      },
+      { step: 1, label: 'Flow and states', whereToRun: 'AI tool', prompt: PROMPT_TICKETING_UI_FLOWS },
     ],
-    acceptanceCriteria: [
-      'Empty + error states',
-      'Add and mark-done flows',
+    acceptanceCriteria: ['Numbered user flow', 'Empty-state sentence', 'Error sentence for a blank title'],
+    troubleshooting: [],
+  }),
+
+  'fde-sdlc-architecture-solution/lab-3-context-adr': labBase({
+    title: 'Lab 10a: Context diagram and ADR',
+    prerequisites: ['Lab 9b'],
+    labContext:
+      'Write architecture.md with a word diagram (web pages, API, database) and ADR-001: we build the pages first. No code in this lab.',
+    whatYouLearn: [
+      'A context diagram names the big pieces and who talks to whom.',
+      'An ADR is one decision: what you chose, why, and what that means later.',
     ],
+    prompts: [
+      { step: 1, label: 'Diagram and ADR-001', whereToRun: 'AI tool', prompt: PROMPT_TICKETING_ARCH_DIAGRAM },
+    ],
+    acceptanceCriteria: ['Three boxes named', 'ADR-001 has Decision, Why, and Consequence'],
+    troubleshooting: [],
+  }),
+
+  'fde-sdlc-architecture-solution/lab-3-api-contract': labBase({
+    title: 'Lab 10b: API contract (GET/POST tickets)',
+    prerequisites: ['Lab 10a'],
+    labContext:
+      'Add example JSON to architecture.md for /health, list tickets, and create ticket. Later labs must copy these field names: id, title, description, status.',
+    whatYouLearn: [
+      'A route is an address such as /tickets.',
+      'JSON is the text format inside curly braces.',
+      '201 means the server created something new.',
+    ],
+    prompts: [
+      { step: 1, label: 'Three routes with examples', whereToRun: 'AI tool', prompt: PROMPT_TICKETING_ARCH_CONTRACT },
+    ],
+    acceptanceCriteria: ['GET /health example', 'GET /tickets example', 'POST /tickets request and response'],
     troubleshooting: [
       troubleshootingEntry(
-        'Missing section',
-        'UI brief is missing a required section.',
-        'Model skipped required H2 section headings.',
-        'Rewrite the Todo UI brief so it has exactly these H2 sections: Overview, Design System, Task List Design, User Flow, Empty States, Conclusion. Fill only missing sections.',
-      ),
-      troubleshootingEntry(
-        'No empty state',
-        'Missing empty state description.',
-        'Only happy path described without edge cases.',
-        'Add empty state: "No tasks yet" and how the user adds the first task.',
-      ),
-      troubleshootingEntry(
-        'Chat UI instead of task list',
-        'Wrong application UI described.',
-        'Customer support ticketing system bleed-through into Todo task-list prompt.',
-        'Rewrite the UI brief strictly for the Todo task list (list, add, mark done), removing any chat or Customer support ticketing system interface elements.',
+        'No JSON to copy',
+        'The contract lists names but no example text.',
+        'Examples were skipped.',
+        FIX_TICKETING_ARCH_ROUTES,
       ),
     ],
-  },
-
-  'fde-sdlc-architecture-solution/lab-3-diagram-tags-cost-and-adr': {
-    track: 'todo',
-    type: 'prompt-lab',
-    title: 'Lab 10: Todo architecture and ADR',
-    duration: '12 min',
-    prerequisites: ['Todo UI lab'],
-    beforeYouStart: TUTOR_START,
-    glossary: [
-      ...GLOSSARY_COMMON,
-      {
-        term: 'ADR',
-        meaning: 'Architecture Decision Record: why we chose an approach.',
-      },
-    ],
-    labContext:
-      'You will sketch how Todo is built (browser → API → database) and record one architecture decision before coding.',
-    whatYouLearn: [
-    'Sketch Todo as React → FastAPI → SQLite with labeled API routes.',
-    'Record an ADR that explains one real decision (e.g. auth deferred in v1).',
-    'List components and data flow before writing production code.',
-    'Use the same architecture discipline on Customer support ticketing system in your assignment.',
-  ],
-    prompts: [
-      {
-        step: 1,
-        label: 'Architecture',
-        whereToRun: 'AI tool',
-        prompt: `## Context
-This step sketches how Todo is built (browser → API → database) and records one architecture decision before coding.
-
-## Task
-Write Todo architecture notes: React → FastAPI → SQLite, API routes, and ADR-001 (auth optional in v1).
-
-## Outcome
-- Text diagram with labeled components.
-- List GET/POST /tasks and /health.
-- ADR-001: decision, consequence.`,
-      },
-    ],
-    acceptanceCriteria: [
-      'Text diagram',
-      'GET/POST /tasks listed',
-      'ADR-001 present',
-    ],
-    troubleshooting: [
-      troubleshootingEntry(
-        'No SQLite or API in diagram',
-        'Architecture doc is too generic or missing stack components.',
-        'Diagram lacks specific database or API details.',
-        'Update the architecture diagram so it clearly shows React → FastAPI → SQLite and labels the /tasks and /health routes.',
-      ),
-      troubleshootingEntry(
-        'ADR-001 missing',
-        'No Architecture Decision Record found.',
-        'Skipped ADR section in the document.',
-        'Add ADR-001: decision (auth optional in v1) and consequence.',
-      ),
-      troubleshootingEntry(
-        'Customer support ticketing system /ask flow included',
-        'Wrong application context included.',
-        'Customer support ticketing system bleed-through into Todo architecture.',
-        'Remove any Customer support ticketing system or RAG /ask flows and keep the architecture strictly focused on the Todo app (React → FastAPI → SQLite).',
-      ),
-    ],
-  },
+  }),
 }

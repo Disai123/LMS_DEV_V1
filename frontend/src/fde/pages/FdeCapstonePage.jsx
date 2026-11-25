@@ -24,24 +24,15 @@ export default function FdeCapstonePage() {
     return capstoneStage ? getAllItems(capstoneStage) : []
   }, [capstoneStage])
 
-  const totalCapstoneMinutes = useMemo(
-    () => allItems.reduce((sum, item) => sum + Number(item.minutes), 0),
-    [allItems]
+  const totalCapstoneItems = allItems.length
+
+  const completedCapstoneItems = useMemo(
+    () => allItems.filter((item) => doneKeys.includes(getProgressKey('capstone-fde', item.slug))).length,
+    [allItems, doneKeys]
   )
 
-  const completedCapstoneMinutes = useMemo(() => {
-    return allItems
-      .filter((item) => doneKeys.includes(getProgressKey('capstone-fde', item.slug)))
-      .reduce((sum, item) => sum + Number(item.minutes), 0)
-  }, [allItems, doneKeys])
-
-  const totalCapstoneHours = Math.round((totalCapstoneMinutes / 60) * 10) / 10
-  const completedCapstoneHours = Math.round((completedCapstoneMinutes / 60) * 10) / 10
-
   const capstonePercent =
-    totalCapstoneMinutes > 0
-      ? Math.round((completedCapstoneMinutes / totalCapstoneMinutes) * 100)
-      : 0
+    totalCapstoneItems > 0 ? Math.round((completedCapstoneItems / totalCapstoneItems) * 100) : 0
 
   const nextItem = useMemo(() => {
     return allItems.find((it) => !isDone('capstone-fde', it.slug)) || allItems[0]
@@ -105,7 +96,7 @@ export default function FdeCapstonePage() {
         <div className="flex flex-wrap items-center justify-between gap-3 mb-2.5">
           <p className="text-sm m-0 tabular-nums">
             <span className="font-semibold text-[var(--fde-tx)]">
-              {completedCapstoneHours}/{totalCapstoneHours} hours done
+              {completedCapstoneItems}/{totalCapstoneItems} modules done
             </span>
             <span className="text-[var(--fde-mut)]"> · {capstonePercent}% completed</span>
           </p>
@@ -113,9 +104,9 @@ export default function FdeCapstonePage() {
             to={startUrl}
             className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--fde-bd)] hover:border-[#27d3e0] text-[#27d3e0] bg-[var(--fde-bg)] transition-colors"
           >
-            {completedCapstoneMinutes === 0
+            {completedCapstoneItems === 0
               ? 'Start Module 1 →'
-              : completedCapstoneMinutes >= totalCapstoneMinutes
+              : completedCapstoneItems >= totalCapstoneItems
               ? 'Review modules →'
               : 'Continue next module →'}
           </Link>

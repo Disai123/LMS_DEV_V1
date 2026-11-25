@@ -67,22 +67,6 @@
       ]
     }
   },
-  "fde-sdlc-ui-ux-solution/lab-2-wireframe-ask-it": {
-    "summary": "Tutored lab: UI_UX.md for Todo task list.",
-    "sections": [
-      {
-        "heading": "Overview",
-        "body": "Reads describe Customer support ticketing system chat UX. This lab documents Todo screens with your tutor."
-      }
-    ],
-    "typeExtras": {
-      "objectives": [
-        "Describe Todo screens (list, add, mark done) in a wireframe-style markdown brief.",
-        "Include empty and error states, not only the happy path.",
-        "Keep scope on the task-list app, with no chat or Customer support ticketing system flows in this lab."
-      ]
-    }
-  },
   "fde-sdlc-ui-ux-solution/revise-the-flow-and-wireframes": {
     "summary": "Assignment: Customer support ticketing system chat UI/UX document, on your own.",
     "sections": [

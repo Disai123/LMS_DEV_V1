@@ -26,7 +26,6 @@ function assignmentBase(extra) {
 export const ASSIGNMENTS = {
   'fde-sdlc-business-requirement/one-page-brd-and-discovery-questions': assignmentBase({
     title: 'Assignment 8: Customer support ticketing system BRD and discovery questions',
-    duration: '8 min',
     deliverable: 'One-page BRD and discovery notes',
     skillsFromLab: [
       'Todo lab: you drafted a smaller BRD for Todo.',
@@ -85,7 +84,6 @@ List 10 discovery questions covering RBAC, FAQs, escalation and pilot stores.
 
   'fde-sdlc-ui-ux-solution/revise-the-flow-and-wireframes': assignmentBase({
     title: 'Assignment 9: Customer support ticketing system UI/UX pack',
-    duration: '8 min',
     skillsFromLab: [
       'Todo lab: UI brief for task list.',
       'Same structure for Customer support ticketing system chat UI.',
@@ -129,7 +127,6 @@ Write the Customer support ticketing system UI brief with these H2 sections: Ove
 
   'fde-sdlc-architecture-solution/update-the-architecture-pack': assignmentBase({
     title: 'Assignment 10: Customer support ticketing system architecture pack',
-    duration: '8 min',
     deliverable: 'Architecture diagram, FAQ permission model, cost estimate and ADR',
     skillsFromLab: [
       'Todo lab: simple system diagram.',
@@ -166,7 +163,6 @@ Write the Customer support ticketing system architecture with these H2 sections:
 
   'development-backend/startup-instructions-and-tests': assignmentBase({
     title: 'Assignment 11: Customer support ticketing system startup + tests',
-    duration: '85 min',
     skillsFromLab: [
       'Todo lab: you built and ran Todo locally.',
       'Repeat for Customer support ticketing system in your repo.',
@@ -217,7 +213,6 @@ Write a test plan in TEST-PLAN.md with 5 manual tests: /health, staff /ask, admi
 
   'development-frontend/fix-a-failed-test-and-rerun': assignmentBase({
     title: 'Assignment 12: Fix failing Customer support ticketing system test',
-    duration: '75 min',
     skillsFromLab: [
       'Todo lab: fix prompt when tests failed. Do the same on Customer support ticketing system.',
     ],
@@ -250,7 +245,6 @@ failure-fix-log.md holds the symptom in one line, the fix prompt used, the fix a
 
   'deployment/staging-checklist-and-pilot-plan': assignmentBase({
     title: 'Assignment 13: Customer support ticketing system local + Docker + Render',
-    duration: '20 min',
     skillsFromLab: [
       'Todo lab: local → Docker → Render POC.',
       'Mirror for Customer support ticketing system on your own.',
@@ -327,7 +321,6 @@ Draft Render POC config and smoke checklist for Customer support ticketing syste
 
   'deployment/runbook-and-pre-rollout-checklist': assignmentBase({
     title: 'Assignment 14: Customer support ticketing system runbook + rollout checklist',
-    duration: '8 min',
     deliverable:
       'Deployment evidence, logging notes, and a one-page runbook for Customer support ticketing system',
     skillsFromLab: [
@@ -362,7 +355,6 @@ Write Customer support ticketing system runbook: health, three incidents (429, s
 
   'enterprise-ai-fde/handover-package-and-sponsor-readout': assignmentBase({
     title: 'Assignment 15: Customer support ticketing system handover + sponsor readout',
-    duration: '25 min',
     deliverable:
       'Security questionnaire evidence, trace/eval snapshot, README, architecture diagram, runbook, and a five-minute sponsor readout script for Customer support ticketing system.',
     skillsFromLab: [

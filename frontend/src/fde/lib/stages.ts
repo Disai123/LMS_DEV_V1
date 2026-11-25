@@ -7,7 +7,7 @@ export interface RoadmapItem {
   slug: string
   type: ItemType
   title: string
-  minutes: number | string
+  minutes?: number | string
   dayRef?: string
 }
 
@@ -182,7 +182,7 @@ function defaultContent(stage: Stage, item: RoadmapItem): ItemContent {
       sections.push(
         {
           heading: 'Overview',
-          body: `${summary}\n\nSection 1 is core skills only. The customer project (Customer support ticketing system) starts in Stage 3.`,
+          body: `${summary}\n\nYou preview the customer support ticketing system in Stage 1. You build that app from Stage 2. This stage is the Python, API, and prompt practice you will use on it.`,
         },
         {
           heading: 'While you read',
@@ -203,32 +203,25 @@ function defaultContent(stage: Stage, item: RoadmapItem): ItemContent {
           body:
             '- Write one plain-language note you could tell a store manager.\n' +
             '- Mark one risk (security, wrong answer, cost, or delay).\n' +
-            '- Note which **Todo lab** or **Customer support ticketing system assignment** comes next in this stage.',
+            '- Note which **lab** or **module assignment** comes next in this stage.',
         }
       )
     }
   } else if (item.type === 'lab') {
+    const ticketingLab = !foundation && !isCapstoneStage(stage.slug)
     sections.push({
       heading: 'Overview',
       body: foundation
         ? 'Hands-on practice with your AI tool. Use the lab panel below: copy prompts, run checkpoints, meet acceptance criteria.'
-        : 'Todo tutored lab with your instructor. Open the lab panel, copy one prompt at a time, and run each checkpoint before the next.',
+        : ticketingLab
+          ? `**${item.title}** — This SDLC step only. Work with your tutor; use the prompts below; do not jump ahead to later stages.`
+          : 'Ticketing tutored lab with your instructor. Open the lab panel, copy one prompt at a time, and run each checkpoint before the next.',
     })
   } else if (item.type === 'assignment') {
-    sections.push(
-      {
-        heading: 'Overview',
-        body: `${summary}\n\n${ASK_IT_PLAIN}\n\nThis is **independent work**—your tutor is not in this step.`,
-      },
-      {
-        heading: 'What to do (on your own)',
-        body:
-          '1. Read **Skills from the lab** in the panel below.\n' +
-          '2. Use the same prompt → check → fix loop as the Todo lab.\n' +
-          '3. Save deliverables in your repo and submit per your instructor.\n' +
-          '4. No full application source code is provided here—**you** generate and run code locally.',
-      }
-    )
+    sections.push({
+      heading: 'Overview',
+      body: summary,
+    })
   } else {
     sections.push({
       heading: 'Overview',
@@ -253,18 +246,18 @@ function defaultContent(stage: Stage, item: RoadmapItem): ItemContent {
     } else {
       typeExtras.objectives = [
         `Understand "${item.title}" in the Customer support ticketing system customer context`,
-        'Connect the idea to the Todo lab and Customer support ticketing system assignment in this stage',
+        'Connect the idea to the ticketing lab and module assignment in this stage',
         'Explain one takeaway to a non-technical teammate',
       ]
       typeExtras.checkpointQuestions = [
         'Can you explain this in two minutes without jargon?',
-        'Which Todo lab skill does this feed?',
+        'Which lab or module does this feed?',
       ]
     }
   } else if (item.type === 'lab' && !foundation) {
-    typeExtras.deliverables = ['Files or logs named in the lab panel', 'Notes on what transfers to Customer support ticketing system']
+    typeExtras.deliverables = ['Files or logs named in the lab panel', 'Same artifacts extended in module assignments']
   } else if (item.type === 'assignment') {
-    typeExtras.deliverables = ['Customer support ticketing system artifacts named in the assignment panel', 'Evidence you ran checks locally']
+    typeExtras.deliverables = ['Artifacts named in the assignment steps', 'Evidence you ran checks locally']
   } else if (item.type === 'interview') {
     typeExtras.prompt = item.title
     typeExtras.howToApproach = [

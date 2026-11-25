@@ -2,27 +2,31 @@
   "hero": {
     "eyebrow": "Forward Deployed Engineering",
     "title": "Forward Deployed Engineer Roadmap",
-    "subtitle": "This roadmap establishes Python and AI engineering fundamentals along with FDE SDLC. From Stage 3,we will be learning to build an unified customer engagement—instructor-guided Todo labs and independent deliverables on the Customer support ticketing system scenario."
+    "subtitle": "One ticketing app, in order: learn FDE, Python, and prompts; build the app through local Docker; add an FAQ assistant; add traces and guardrails; then deploy to Render. The capstone is a separate e-commerce app."
   },
   "chips": [
-    "3 Sections",
-    "10 Stages",
-    "40 hours",
-    "Todo labs",
-    "Customer support ticketing system assignments"
+    "4 Sections",
+    "11 Stages",
+    "60 hours",
+    "One ticketing app",
+    "Module assignments"
   ],
   "phases": [
     {
-      "label": "Section 1 · 15 h",
-      "detail": "Stages 1–2: Software engineering and AI engineering fundamentals"
+      "label": "Section 1 · 5 h",
+      "detail": "Stage 1: FDE, SDLC, Python, and prompt writing"
     },
     {
-      "label": "Section 2 · 15 h",
-      "detail": "Stages 3–9: BRD, UI/UX, architecture, backend, frontend, deployment, Langfuse/evals/obs/guardrails"
+      "label": "Section 2 · 21 h",
+      "detail": "Stages 2–7: Build the ticketing app through local Git and Docker"
     },
     {
-      "label": "Section 3 · 10 h",
-      "detail": "Stage 10: One e-commerce Fullstack Agentic RAG capstone"
+      "label": "Section 3 · 24 h",
+      "detail": "Stages 8–10: Add the FAQ assistant, guardrails, then Render"
+    },
+    {
+      "label": "Section 4 · 10 h",
+      "detail": "Stage 11: E-commerce capstone"
     }
   ],
   "capabilities": [
@@ -38,27 +42,27 @@
   "faq": [
     {
       "question": "How long does this roadmap take?",
-      "answer": "40 hours total: Section 1 (Foundations, 15h — 3h software engineering + 12h AI engineering), Section 2 (FDE SDLC, 15h), and Section 3 (single e-commerce capstone, 10h). Move on when you meet each stage’s \"ready to move on\" checkpoint."
+      "answer": "60 hours: Stage 1 foundations and prompts (5h), the ticketing app through local Docker (21h), AI plus guardrails plus Render (24h), and the e-commerce capstone (10h)."
     },
     {
       "question": "What does the roadmap cover?",
-      "answer": "Ten stages: Python and AI foundations (Stages 1–2), FDE SDLC and delivery (Stages 3–9: BRD, UI/UX, architecture, backend and frontend development, deployment, Langfuse/evals/observability/guardrails), and one integrated e-commerce capstone (Stage 10). Stages 3–9 use one customer story—Customer support ticketing system—while tutored labs use a smaller Todo app so beginners can practice safely before working on Customer support ticketing system alone."
+      "answer": "Eleven stages on one story. You learn FDE, Python, and prompts, build a ticketing app locally, add an FAQ assistant with the same SDLC steps, add traces and guardrails, deploy that app, then complete an e-commerce capstone."
     },
     {
-      "question": "Why Todo in labs and Customer support ticketing system in assignments?",
-      "answer": "Stages 1–2 are concept labs only (no customer storyline). From Stage 3 onward, tutored labs use the Todo app and assignments use the Customer support ticketing system retail scenario."
+      "question": "How do labs and assignments work?",
+      "answer": "From Stage 2 onward you build one ticketing app. Each SDLC stage has two tutored labs (short AI prompts with your tutor). Assignments are numbered task steps—no prompts—that extend your lab artifacts using four modules (roles, lifecycle, cancel/delete, priority/category). Frontend is built before backend."
     },
     {
       "question": "What will I be able to do after?",
       "answer": "Stand up tested APIs and RAG prototypes, run customer discovery, produce BRDs and architecture diagrams, develop and test solutions, deploy to Render or AWS, configure Langfuse observability, pass enterprise security reviews, and build multi-agent applications."
     },
     {
-      "question": "How are the 40 hours split?",
-      "answer": "Section 1 is 15 hours (Stage 1: 3h — FDE Intro, Python/FastAPI reads, Git and cloud last; Stage 2: 12h AI — LLM, RAG, agents, MCP and guardrails). Section 2 is 15 hours: BRD 1h, UI/UX 1h, architecture 1.5h, development backend 4h, development frontend 3h, deployment 3h, Langfuse/evals/observability/guardrails and handover 1.5h. Section 3 is 10 hours — one e-commerce Fullstack Agentic RAG capstone in four modules."
+      "question": "How are the 60 hours split?",
+      "answer": "Stage 1 is 5h. BRD 2h, UI 2h, architecture 2h, frontend 5h, backend 6h, local Git and Docker 4h. AI engineering 16h, observability and guardrails 4h, Render 4h. Capstone 10h."
     },
     {
-      "question": "What is the capstone in Section 3?",
-      "answer": "One integrated e-commerce application (10h total): four modules—full-stack commerce (React + FastAPI + PostgreSQL), multi-agent store assistant (LangGraph), agentic RAG over product manuals (ChromaDB), and deployment plus demo."
+      "question": "What is the capstone?",
+      "answer": "The last 10 hours are a separate e-commerce application: full-stack shop, multi-agent assistant, product-manual RAG, and a demo. It is not the ticketing app."
     },
     {
       "question": "Is progress saved? Do I need an account?",
@@ -98,15 +102,16 @@
   "stages": [
     {
       "slug": "software-engineering",
-      "name": "Software Engineering (Python)",
+      "name": "Software Engineering",
       "icon": "code",
       "color": "#2fd3a0",
       "weeksLabel": "Section 1",
       "sectionLabel": "Section 1",
-      "hours": 3,
-      "cardBlurb": "FDE Intro (role and Antigravity), then Python/FastAPI reads—Git and cloud last—plus hands-on labs.",
-      "description": "Understand how the FDE course flows, then build reliable Python and a small FastAPI API with validation and tests.",
+      "hours": 5,
+      "cardBlurb": "See the customer support ticketing system you will build, then learn FDE, Python, FastAPI, and how to write a prompt and fix it.",
+      "description": "Preview the ticketing app this course builds, then practise Python, a small FastAPI API, and prompt writing. You start the real app in Stage 2.",
       "outcomes": [
+        "Describe the customer support ticketing system and which later stage builds each piece",
         "Explain the FDE role and SDLC stages used in this course",
         "Write Python that handles files, JSON, and API calls safely",
         "Validate request and response data with Pydantic",
@@ -118,7 +123,8 @@
           "heading": "FDE Intro",
           "slugs": [
             "fde-role-sdlc-and-how-this-course-flows",
-            "antigravity-for-fde"
+            "antigravity-for-fde",
+            "the-app-you-will-build"
           ]
         },
         {
@@ -133,9 +139,9 @@
           ]
         },
         {
-          "heading": "Git, Docker and cloud",
+          "heading": "Prompt writing",
           "slugs": [
-            "git-docker-and-cloud"
+            "prompt-engineering"
           ]
         }
       ],
@@ -143,82 +149,470 @@
         {
           "slug": "fde-role-sdlc-and-how-this-course-flows",
           "type": "read",
-          "title": "FDE role, SDLC lifecycle, and how this course is structured",
-          "minutes": 16
+          "title": "FDE role, SDLC lifecycle, and how this course is structured"
         },
         {
           "slug": "antigravity-for-fde",
           "type": "read",
-          "title": "Antigravity for FDE",
-          "minutes": 14
+          "title": "Antigravity for FDE"
+        },
+        {
+          "slug": "the-app-you-will-build",
+          "type": "read",
+          "title": "The app you will build"
         },
         {
           "slug": "python-basics",
           "type": "read",
-          "title": "Python basics",
-          "minutes": 14
+          "title": "Python basics"
         },
         {
           "slug": "python-essentials-and-environment-setup",
           "type": "read",
-          "title": "Python essentials and environment setup",
-          "minutes": 14
+          "title": "Python essentials and environment setup"
         },
         {
           "slug": "data-structures-json-and-pandas",
           "type": "read",
-          "title": "Data structures, JSON and pandas",
-          "minutes": 14
+          "title": "Data structures, JSON and pandas"
         },
         {
           "slug": "working-with-apis-reliably",
           "type": "read",
-          "title": "Working with APIs reliably",
-          "minutes": 14
+          "title": "Working with APIs reliably"
         },
         {
           "slug": "typing-pydantic-and-async",
           "type": "read",
-          "title": "Typing, Pydantic and async",
-          "minutes": 14
+          "title": "Typing, Pydantic and async"
         },
         {
           "slug": "fastapi-logging-and-pytest",
           "type": "read",
-          "title": "FastAPI, logging and pytest",
-          "minutes": 14
+          "title": "FastAPI, logging and pytest"
         },
         {
-          "slug": "git-docker-and-cloud",
+          "slug": "prompt-engineering",
           "type": "read",
-          "title": "Git, Docker and cloud",
-          "minutes": 16
+          "title": "Prompt engineering"
         }
       ],
       "practise": [
         {
           "slug": "lab-0-python-basics",
           "type": "lab",
-          "title": "Lab 0: Python basics",
-          "minutes": 12
+          "title": "Lab 0: Python basics"
         },
         {
           "slug": "lab-fastapi-simple-api",
           "type": "lab",
-          "title": "Lab 1A: Create a simple API",
-          "minutes": 10
+          "title": "Lab 1A: Create a simple API"
         },
         {
           "slug": "lab-fastapi-validation-and-testing",
           "type": "lab",
-          "title": "Lab 1B: FastAPI validation and testing",
-          "minutes": 10
+          "title": "Lab 1B: FastAPI validation and testing"
         },
         {
           "slug": "assignment-harden-the-api-script",
           "type": "assignment",
-          "title": "Assignment 1: Harden the API script",
-          "minutes": 18
+          "title": "Assignment 1: Harden the API script"
+        },
+        {
+          "slug": "lab-prompt-write-and-fix",
+          "type": "lab",
+          "title": "Lab: Write a prompt and fix it"
+        }
+      ]
+    },
+    {
+      "slug": "fde-sdlc-business-requirement",
+      "name": "FDE SDLC: Business requirement",
+      "icon": "clipboard-list",
+      "color": "#a074ff",
+      "weeksLabel": "Section 2",
+      "sectionLabel": "Section 2",
+      "hours": 2,
+      "cardBlurb": "Labs 8a–8b: discovery and BRD; module assignments extend roles and lifecycle.",
+      "description": "Structured discovery and a one-page BRD for login, dashboard, and create ticket.",
+      "outcomes": [
+        "Describe the FDE engagement lifecycle",
+        "Conduct structured discovery with the IT sponsor",
+        "Produce a one-page business requirements document (BRD)"
+      ],
+      "readyWhen": "You have discovery notes and a one-page BRD the IT lead can approve.",
+      "reads": [
+        {
+          "slug": "welcome-and-scenario-kickoff",
+          "type": "read",
+          "title": "Welcome and scenario kickoff"
+        },
+        {
+          "slug": "what-an-fde-does",
+          "type": "read",
+          "title": "What an FDE does"
+        },
+        {
+          "slug": "structured-discovery",
+          "type": "read",
+          "title": "Structured discovery"
+        },
+        {
+          "slug": "from-needs-to-requirements",
+          "type": "read",
+          "title": "From needs to requirements"
+        },
+        {
+          "slug": "review-and-assignment-brief",
+          "type": "read",
+          "title": "Review and assignment brief"
+        }
+      ],
+      "practise": [
+        {
+          "slug": "lab-1-discovery-questions",
+          "type": "lab",
+          "title": "Lab 8a: Discovery questions"
+        },
+        {
+          "slug": "lab-1-brd-mvp",
+          "type": "lab",
+          "title": "Lab 8b: BRD MVP (login, list, create)"
+        },
+        {
+          "slug": "assignment-mod-roles-rbac",
+          "type": "assignment",
+          "title": "Assignment: Roles and RBAC in BRD"
+        },
+        {
+          "slug": "assignment-mod-lifecycle-status",
+          "type": "assignment",
+          "title": "Assignment: Lifecycle in BRD"
+        }
+      ]
+    },
+    {
+      "slug": "fde-sdlc-ui-ux-solution",
+      "name": "FDE SDLC: UI/UX Solution",
+      "icon": "monitor",
+      "color": "#ffd23a",
+      "weeksLabel": "Section 2",
+      "sectionLabel": "Section 2",
+      "hours": 2,
+      "cardBlurb": "Labs 9a–9b: UI screens and flows; module assignments for roles and cancel.",
+      "description": "Wireframes for login, dashboard, and create ticket; assignments extend role nav and cancel UX.",
+      "outcomes": [
+        "Define UX requirements for an internal FAQ assistant",
+        "Document user flow for answer and no-answer paths",
+        "Produce wireframes aligned to the BRD"
+      ],
+      "readyWhen": "Wireframes and flow are reviewed against the BRD and show source citation and escalation.",
+      "reads": [
+        {
+          "slug": "recap-and-brd-review",
+          "type": "read",
+          "title": "Recap and BRD review"
+        },
+        {
+          "slug": "design-rules-for-ask-it",
+          "type": "read",
+          "title": "Design rules for Customer support ticketing system"
+        },
+        {
+          "slug": "user-flow-and-edge-cases",
+          "type": "read",
+          "title": "User flow and edge cases"
+        },
+        {
+          "slug": "wireframe-walkthrough",
+          "type": "read",
+          "title": "Wireframe walkthrough"
+        },
+        {
+          "slug": "review-and-assignment-brief",
+          "type": "read",
+          "title": "Review and assignment brief"
+        }
+      ],
+      "practise": [
+        {
+          "slug": "lab-2-ui-screens",
+          "type": "lab",
+          "title": "Lab 9a: UI screens (MVP)"
+        },
+        {
+          "slug": "lab-2-flows-states",
+          "type": "lab",
+          "title": "Lab 9b: Flows and empty/error states"
+        },
+        {
+          "slug": "assignment-mod-roles-rbac",
+          "type": "assignment",
+          "title": "Assignment: Role-specific UI"
+        },
+        {
+          "slug": "assignment-mod-cancel-soft-delete",
+          "type": "assignment",
+          "title": "Assignment: Cancel and delete flows"
+        }
+      ]
+    },
+    {
+      "slug": "fde-sdlc-architecture-solution",
+      "name": "FDE SDLC: Architecture solution",
+      "icon": "layers",
+      "color": "#ff5a7a",
+      "weeksLabel": "Section 2",
+      "sectionLabel": "Section 2",
+      "hours": 2,
+      "cardBlurb": "Labs 10a–10b: diagram, ADR, and API contract; module assignments for status and priority.",
+      "description": "Reference architecture, permissions, cost, and decisions.",
+      "outcomes": [
+        "Document end-to-end architecture for Customer support ticketing system",
+        "Define role-based FAQ access on the server",
+        "Estimate monthly AI cost and record one architecture decision"
+      ],
+      "readyWhen": "Diagram, FAQ tags, cost estimate, and ADR are documented and explainable.",
+      "reads": [
+        {
+          "slug": "recap-and-architecture-goals",
+          "type": "read",
+          "title": "Recap and architecture goals"
+        },
+        {
+          "slug": "reference-architecture",
+          "type": "read",
+          "title": "Reference architecture"
+        },
+        {
+          "slug": "permissions-and-trust-boundaries",
+          "type": "read",
+          "title": "Permissions and trust boundaries"
+        },
+        {
+          "slug": "cost-latency-and-architecture-decisions",
+          "type": "read",
+          "title": "Cost, latency and architecture decisions"
+        },
+        {
+          "slug": "review-and-assignment-brief",
+          "type": "read",
+          "title": "Review and assignment brief"
+        }
+      ],
+      "practise": [
+        {
+          "slug": "lab-3-context-adr",
+          "type": "lab",
+          "title": "Lab 10a: Context diagram and ADR"
+        },
+        {
+          "slug": "lab-3-api-contract",
+          "type": "lab",
+          "title": "Lab 10b: API contract (GET/POST tickets)"
+        },
+        {
+          "slug": "assignment-mod-lifecycle-status",
+          "type": "assignment",
+          "title": "Assignment: Status API contract"
+        },
+        {
+          "slug": "assignment-mod-priority-category",
+          "type": "assignment",
+          "title": "Assignment: Priority and category schema"
+        }
+      ]
+    },
+    {
+      "slug": "development-frontend",
+      "name": "Development: Frontend",
+      "icon": "monitor",
+      "color": "#5ad4c4",
+      "weeksLabel": "Section 2",
+      "sectionLabel": "Section 2",
+      "hours": 5,
+      "cardBlurb": "Labs 11a–11b: React shell and mock list/create; module assignments for priority and lifecycle.",
+      "description": "Tutored lab: login, list, create against mock/stub. Assignments extend UI modules before backend implements APIs.",
+      "outcomes": [
+        "Build the Todo UI in lab with your tutor",
+        "Complete Customer support ticketing system UI and regression checks independently",
+        "Use prompt → checkpoint → fix when builds fail"
+      ],
+      "readyWhen": "Todo UI lab passes checkpoints; Customer support ticketing system assignment shows UI wired and regression notes.",
+      "reads": [
+        {
+          "slug": "frontend-module",
+          "type": "read",
+          "title": "Frontend module"
+        },
+        {
+          "slug": "recap-and-development-status",
+          "type": "read",
+          "title": "Recap and development status"
+        },
+        {
+          "slug": "regression-test-design",
+          "type": "read",
+          "title": "Regression test design"
+        },
+        {
+          "slug": "review-and-assignment-brief-session-5",
+          "type": "read",
+          "title": "Review and assignment brief (Session 5)"
+        }
+      ],
+      "practise": [
+        {
+          "slug": "lab-5-react-shell",
+          "type": "lab",
+          "title": "Lab 11a: React shell (login route)"
+        },
+        {
+          "slug": "lab-5-mock-list-create",
+          "type": "lab",
+          "title": "Lab 11b: Dashboard list and create (mock)"
+        },
+        {
+          "slug": "assignment-mod-priority-category",
+          "type": "assignment",
+          "title": "Assignment: Priority and category UI"
+        },
+        {
+          "slug": "assignment-mod-lifecycle-status",
+          "type": "assignment",
+          "title": "Assignment: Status controls in UI"
+        }
+      ]
+    },
+    {
+      "slug": "development-backend",
+      "name": "Development: Backend",
+      "icon": "code",
+      "color": "#27c4c4",
+      "weeksLabel": "Section 2",
+      "sectionLabel": "Section 2",
+      "hours": 6,
+      "cardBlurb": "Labs 12a–12b: FastAPI core and CORS smoke; module assignments for RBAC and cancel/delete.",
+      "description": "FastAPI implementing the contract your UI already uses.",
+      "outcomes": [
+        "Match GET/POST /tickets to the frontend",
+        "Complete RBAC and cancel module assignments",
+        "Run pytest on permission paths"
+      ],
+      "readyWhen": "API passes curl checks and UI works against localhost.",
+      "reads": [
+        {
+          "slug": "recap-and-development-plan",
+          "type": "read",
+          "title": "Recap and development plan"
+        },
+        {
+          "slug": "backend-module",
+          "type": "read",
+          "title": "Backend module"
+        },
+        {
+          "slug": "database-and-faq-data",
+          "type": "read",
+          "title": "Database and FAQ data"
+        },
+        {
+          "slug": "review-and-assignment-brief-session-4",
+          "type": "read",
+          "title": "Review and assignment brief (Session 4)"
+        }
+      ],
+      "practise": [
+        {
+          "slug": "lab-4-fastapi-core",
+          "type": "lab",
+          "title": "Lab 12a: FastAPI core routes"
+        },
+        {
+          "slug": "lab-4-cors-and-smoke",
+          "type": "lab",
+          "title": "Lab 12b: CORS and curl smoke"
+        },
+        {
+          "slug": "assignment-mod-roles-rbac",
+          "type": "assignment",
+          "title": "Assignment: JWT and RBAC middleware"
+        },
+        {
+          "slug": "assignment-mod-cancel-soft-delete",
+          "type": "assignment",
+          "title": "Assignment: Cancel and soft-delete API"
+        }
+      ]
+    },
+    {
+      "slug": "deployment",
+      "name": "Local deployment: Git and Docker",
+      "icon": "cloud-upload",
+      "color": "#7a8cff",
+      "weeksLabel": "Section 2",
+      "sectionLabel": "Section 2",
+      "hours": 4,
+      "cardBlurb": "Git and Docker on your machine. The ticketing app runs locally before any AI is added.",
+      "description": "Commit the app and run it with Docker on your computer. Cloud hosting comes after AI, observability, and guardrails.",
+      "outcomes": [
+        "Commit the ticketing app with Git",
+        "Run the API and UI together with Docker on your machine",
+        "Prove /health and create-ticket still work locally"
+      ],
+      "readyWhen": "The app runs on your machine with Docker. Nothing is on the public internet yet.",
+      "reads": [
+        {
+          "slug": "git-docker-and-cloud",
+          "type": "read",
+          "title": "Git, Docker and cloud"
+        },
+        {
+          "slug": "recap-and-environment-readiness",
+          "type": "read",
+          "title": "Recap and environment readiness"
+        },
+        {
+          "slug": "development-vs-mvp-poc-vs-production",
+          "type": "read",
+          "title": "Development vs MVP/POC vs production"
+        },
+        {
+          "slug": "repeatable-local-run",
+          "type": "read",
+          "title": "Docker: repeatable local run"
+        },
+        {
+          "slug": "deployment-fundamentals",
+          "type": "read",
+          "title": "Deployment fundamentals"
+        },
+        {
+          "slug": "logging-monitoring-and-errors",
+          "type": "read",
+          "title": "Logging, monitoring and errors"
+        },
+        {
+          "slug": "review-and-assignment-brief",
+          "type": "read",
+          "title": "Review and assignment brief"
+        }
+      ],
+      "practise": [
+        {
+          "slug": "lab-6-docker-compose",
+          "type": "lab",
+          "title": "Lab 13a: Docker compose (API + UI)"
+        },
+        {
+          "slug": "assignment-mod-roles-rbac",
+          "type": "assignment",
+          "title": "Assignment: Prod auth and CORS"
+        },
+        {
+          "slug": "assignment-mod-lifecycle-status",
+          "type": "assignment",
+          "title": "Assignment: Status smoke in runbook"
         }
       ]
     },
@@ -227,11 +621,11 @@
       "name": "AI Engineering",
       "icon": "brain",
       "color": "#3aa6ff",
-      "weeksLabel": "Section 1",
-      "sectionLabel": "Section 1",
-      "hours": 12,
-      "cardBlurb": "LLMs, RAG, agents, guardrails, and MCP — concept labs only.",
-      "description": "Work with LLMs, RAG, agents and MCP to build and ship intelligent solutions.",
+      "weeksLabel": "Section 3",
+      "sectionLabel": "Section 3",
+      "hours": 16,
+      "cardBlurb": "Learn LLMs, RAG, and agents in labs, then add an FAQ assistant to the ticketing app you already built.",
+      "description": "Concept labs stay independent. Assignments walk the same SDLC on the existing app: BRD, UI, architecture, frontend, backend, local Docker.",
       "outcomes": [
         "Prompt and call LLM APIs with structured output and tools",
         "Build RAG with citations, hybrid search and reranking",
@@ -239,14 +633,13 @@
         "Build agents with LangGraph, guardrails and human approval",
         "Expose tools through MCP and package reusable skills"
       ],
-      "readyWhen": "You can build a cited, guarded, agent-driven Q&A prototype over documents in a week.",
+      "readyWhen": "The local app still creates tickets, and POST /ask returns a cited answer.",
       "readSections": [
         {
           "heading": "LLMs",
           "slugs": [
             "llm-fundamentals",
             "model-landscape-and-selection",
-            "prompt-engineering",
             "structured-outputs-and-tool-calling",
             "llm-evaluation-cost-and-safety"
           ]
@@ -293,8 +686,7 @@
           "heading": "LLMs",
           "slugs": [
             "lab-compare-two-models",
-            "lab-extraction-and-tool-calling",
-            "assignment-model-recommendation"
+            "lab-extraction-and-tool-calling"
           ]
         },
         {
@@ -302,33 +694,33 @@
           "slugs": [
             "lab-ingest-chunk-and-index",
             "lab-baseline-cited-rag",
-            "assignment-chunking-comparison",
             "lab-hybrid-search-reranker",
-            "lab-diagnose-rag-failures",
-            "assignment-rag-evaluation-report"
+            "lab-diagnose-rag-failures"
           ]
         },
         {
           "heading": "Agents",
           "slugs": [
             "lab-langgraph-human-approval",
-            "lab-agentic-rag-mini-loop",
-            "assignment-choose-workflow-or-agent"
+            "lab-agentic-rag-mini-loop"
           ]
         },
         {
           "heading": "Guardrails and safety",
           "slugs": [
-            "lab-red-team-guardrails",
-            "assignment-threat-model"
+            "lab-red-team-guardrails"
           ]
         },
         {
-          "heading": "MCP, packaging and integration",
+          "heading": "Add the assistant to your app",
           "slugs": [
             "lab-mcp-server",
-            "assignment-package-and-present",
-            "assignment-integrated-policy-assistant"
+            "assignment-ai-brd",
+            "assignment-ai-ui",
+            "assignment-ai-architecture",
+            "assignment-ai-frontend",
+            "assignment-ai-backend",
+            "assignment-ai-local-deploy"
           ]
         }
       ],
@@ -336,622 +728,159 @@
         {
           "slug": "llm-fundamentals",
           "type": "read",
-          "title": "LLM fundamentals",
-          "minutes": 14
+          "title": "LLM fundamentals"
         },
         {
           "slug": "model-landscape-and-selection",
           "type": "read",
-          "title": "Model landscape and selection",
-          "minutes": 12
-        },
-        {
-          "slug": "prompt-engineering",
-          "type": "read",
-          "title": "Prompt engineering",
-          "minutes": 12
+          "title": "Model landscape and selection"
         },
         {
           "slug": "structured-outputs-and-tool-calling",
           "type": "read",
-          "title": "Structured outputs and tool calling",
-          "minutes": 14
+          "title": "Structured outputs and tool calling"
         },
         {
           "slug": "llm-evaluation-cost-and-safety",
           "type": "read",
-          "title": "LLM evaluation, cost and safety",
-          "minutes": 14
+          "title": "LLM evaluation, cost and safety"
         },
         {
           "slug": "rag-foundations-and-ingestion",
           "type": "read",
-          "title": "RAG foundations and ingestion",
-          "minutes": 14
+          "title": "RAG foundations and ingestion"
         },
         {
           "slug": "chunking-embeddings-and-vector-stores",
           "type": "read",
-          "title": "Chunking, embeddings and vector stores",
-          "minutes": 12
+          "title": "Chunking, embeddings and vector stores"
         },
         {
           "slug": "hybrid-search-reranking-and-query-transformation",
           "type": "read",
-          "title": "Hybrid search, reranking and query transformation",
-          "minutes": 14
+          "title": "Hybrid search, reranking and query transformation"
         },
         {
           "slug": "rag-evaluation-and-production",
           "type": "read",
-          "title": "RAG evaluation and production",
-          "minutes": 14
+          "title": "RAG evaluation and production"
         },
         {
           "slug": "agent-fundamentals-and-langchain",
           "type": "read",
-          "title": "Agent fundamentals and LangChain",
-          "minutes": 12
+          "title": "Agent fundamentals and LangChain"
         },
         {
           "slug": "langgraph-state-memory-and-human-in-the-loop",
           "type": "read",
-          "title": "LangGraph: state, memory and human-in-the-loop",
-          "minutes": 14
+          "title": "LangGraph: state, memory and human-in-the-loop"
         },
         {
           "slug": "agentic-rag",
           "type": "read",
-          "title": "Agentic RAG",
-          "minutes": 12
+          "title": "Agentic RAG"
         },
         {
           "slug": "guardrails-and-agent-safety",
           "type": "read",
-          "title": "Guardrails and agent safety",
-          "minutes": 12
+          "title": "Guardrails and agent safety"
         },
         {
           "slug": "observability-and-agent-evaluation",
           "type": "read",
-          "title": "Observability and agent evaluation",
-          "minutes": 12
+          "title": "Observability and agent evaluation"
         },
         {
           "slug": "model-context-protocol-mcp",
           "type": "read",
-          "title": "Model Context Protocol (MCP)",
-          "minutes": 14
+          "title": "Model Context Protocol (MCP)"
         },
         {
           "slug": "agent-skills-and-cursor-rules",
           "type": "read",
-          "title": "Agent skills and Cursor rules",
-          "minutes": 12
+          "title": "Agent skills and Cursor rules"
         }
       ],
       "practise": [
         {
           "slug": "lab-compare-two-models",
           "type": "lab",
-          "title": "Lab 2A: Compare two models with an eval harness",
-          "minutes": 17
+          "title": "Lab 2A: Compare two models with an eval harness"
         },
         {
           "slug": "lab-extraction-and-tool-calling",
           "type": "lab",
-          "title": "Lab 2B: Extraction pipeline and tool-calling assistant",
-          "minutes": 17
-        },
-        {
-          "slug": "assignment-model-recommendation",
-          "type": "assignment",
-          "title": "Assignment 2: Model recommendation",
-          "minutes": 43
+          "title": "Lab 2B: Extraction pipeline and tool-calling assistant"
         },
         {
           "slug": "lab-ingest-chunk-and-index",
           "type": "lab",
-          "title": "Lab 3A: Ingest, chunk, and index a policy corpus",
-          "minutes": 17
+          "title": "Lab 3A: Ingest, chunk, and index a policy corpus"
         },
         {
           "slug": "lab-baseline-cited-rag",
           "type": "lab",
-          "title": "Lab 3B: Baseline cited RAG Q&A",
-          "minutes": 17
-        },
-        {
-          "slug": "assignment-chunking-comparison",
-          "type": "assignment",
-          "title": "Assignment 3: Chunking comparison",
-          "minutes": 43
+          "title": "Lab 3B: Baseline cited RAG Q&A"
         },
         {
           "slug": "lab-hybrid-search-reranker",
           "type": "lab",
-          "title": "Lab 4A: Add hybrid search and a reranker",
-          "minutes": 17
+          "title": "Lab 4A: Add hybrid search and a reranker"
         },
         {
           "slug": "lab-diagnose-rag-failures",
           "type": "lab",
-          "title": "Lab 4B: Diagnose and fix planted RAG failures",
-          "minutes": 17
-        },
-        {
-          "slug": "assignment-rag-evaluation-report",
-          "type": "assignment",
-          "title": "Assignment 4: RAG evaluation report",
-          "minutes": 52
+          "title": "Lab 4B: Diagnose and fix planted RAG failures"
         },
         {
           "slug": "lab-langgraph-human-approval",
           "type": "lab",
-          "title": "Lab 5A: LangGraph agent with human approval",
-          "minutes": 17
+          "title": "Lab 5A: LangGraph agent with human approval"
         },
         {
           "slug": "lab-agentic-rag-mini-loop",
           "type": "lab",
-          "title": "Lab 5B: Agentic RAG mini-loop",
-          "minutes": 17
-        },
-        {
-          "slug": "assignment-choose-workflow-or-agent",
-          "type": "assignment",
-          "title": "Assignment 5: Choose a workflow or an agent",
-          "minutes": 35
+          "title": "Lab 5B: Agentic RAG mini-loop"
         },
         {
           "slug": "lab-red-team-guardrails",
           "type": "lab",
-          "title": "Lab 6: Red-team your agent and add guardrails",
-          "minutes": 17
-        },
-        {
-          "slug": "assignment-threat-model",
-          "type": "assignment",
-          "title": "Assignment 6: Build a threat model for your agent",
-          "minutes": 43
+          "title": "Lab 6: Red-team your agent and add guardrails"
         },
         {
           "slug": "lab-mcp-server",
           "type": "lab",
-          "title": "Lab 7: Build an MCP server and connect it to your agent",
-          "minutes": 17
+          "title": "Lab 7: Build an MCP server and connect it to your agent"
         },
         {
-          "slug": "assignment-package-and-present",
+          "slug": "assignment-ai-brd",
           "type": "assignment",
-          "title": "Assignment 7: Package and present your assistant",
-          "minutes": 87
+          "title": "Assignment: BRD for the FAQ assistant"
         },
         {
-          "slug": "assignment-integrated-policy-assistant",
+          "slug": "assignment-ai-ui",
           "type": "assignment",
-          "title": "Capstone: Integrated policy assistant",
-          "minutes": 39
-        }
-      ]
-    },
-    {
-      "slug": "fde-sdlc-business-requirement",
-      "name": "FDE SDLC: Business requirement",
-      "icon": "clipboard-list",
-      "color": "#a074ff",
-      "weeksLabel": "Section 2",
-      "sectionLabel": "Section 2",
-      "hours": 1,
-      "cardBlurb": "Read Customer support ticketing system discovery; Todo lab for BRD practice; Customer support ticketing system assignment for your BRD.",
-      "description": "Read the Customer support ticketing system customer context. Tutored Todo lab: discovery questions and BRD. Assignment: Customer support ticketing system BRD on your own.",
-      "outcomes": [
-        "Describe the FDE engagement lifecycle",
-        "Conduct structured discovery with the IT sponsor",
-        "Produce a one-page business requirements document (BRD)"
-      ],
-      "readyWhen": "You have discovery notes and a one-page BRD the IT lead can approve.",
-      "reads": [
-        {
-          "slug": "welcome-and-scenario-kickoff",
-          "type": "read",
-          "title": "Welcome and scenario kickoff",
-          "minutes": 8
+          "title": "Assignment: Ask panel on the existing screens"
         },
         {
-          "slug": "what-an-fde-does",
-          "type": "read",
-          "title": "What an FDE does",
-          "minutes": 8
-        },
-        {
-          "slug": "structured-discovery",
-          "type": "read",
-          "title": "Structured discovery",
-          "minutes": 8
-        },
-        {
-          "slug": "from-needs-to-requirements",
-          "type": "read",
-          "title": "From needs to requirements",
-          "minutes": 8
-        },
-        {
-          "slug": "review-and-assignment-brief",
-          "type": "read",
-          "title": "Review and assignment brief",
-          "minutes": 8
-        }
-      ],
-      "practise": [
-        {
-          "slug": "lab-1-discovery-and-brd",
-          "type": "lab",
-          "title": "Lab 8: Todo discovery and BRD",
-          "minutes": 12
-        },
-        {
-          "slug": "one-page-brd-and-discovery-questions",
+          "slug": "assignment-ai-architecture",
           "type": "assignment",
-          "title": "Assignment 8: Customer support ticketing system BRD and discovery questions",
-          "minutes": 8
-        }
-      ]
-    },
-    {
-      "slug": "fde-sdlc-ui-ux-solution",
-      "name": "FDE SDLC: UI/UX Solution",
-      "icon": "monitor",
-      "color": "#ffd23a",
-      "weeksLabel": "Section 2",
-      "sectionLabel": "Section 2",
-      "hours": 1,
-      "cardBlurb": "Read Customer support ticketing system UX rules; Todo lab for wireframes; Customer support ticketing system UI assignment.",
-      "description": "Learn Customer support ticketing system chat UX in readings. Todo lab: UI/UX brief. Assignment: Customer support ticketing system UI/UX on your own.",
-      "outcomes": [
-        "Define UX requirements for an internal FAQ assistant",
-        "Document user flow for answer and no-answer paths",
-        "Produce wireframes aligned to the BRD"
-      ],
-      "readyWhen": "Wireframes and flow are reviewed against the BRD and show source citation and escalation.",
-      "reads": [
-        {
-          "slug": "recap-and-brd-review",
-          "type": "read",
-          "title": "Recap and BRD review",
-          "minutes": 8
+          "title": "Assignment: Architecture for POST /ask"
         },
         {
-          "slug": "design-rules-for-ask-it",
-          "type": "read",
-          "title": "Design rules for Customer support ticketing system",
-          "minutes": 8
-        },
-        {
-          "slug": "user-flow-and-edge-cases",
-          "type": "read",
-          "title": "User flow and edge cases",
-          "minutes": 8
-        },
-        {
-          "slug": "wireframe-walkthrough",
-          "type": "read",
-          "title": "Wireframe walkthrough",
-          "minutes": 8
-        },
-        {
-          "slug": "review-and-assignment-brief",
-          "type": "read",
-          "title": "Review and assignment brief",
-          "minutes": 8
-        }
-      ],
-      "practise": [
-        {
-          "slug": "lab-2-wireframe-ask-it",
-          "type": "lab",
-          "title": "Lab 9: Todo UI/UX brief",
-          "minutes": 12
-        },
-        {
-          "slug": "revise-the-flow-and-wireframes",
+          "slug": "assignment-ai-frontend",
           "type": "assignment",
-          "title": "Assignment 9: Revise the flow and wireframes",
-          "minutes": 8
-        }
-      ]
-    },
-    {
-      "slug": "fde-sdlc-architecture-solution",
-      "name": "FDE SDLC: Architecture solution",
-      "icon": "layers",
-      "color": "#ff5a7a",
-      "weeksLabel": "Section 2",
-      "sectionLabel": "Section 2",
-      "hours": 1.5,
-      "cardBlurb": "Read Customer support ticketing system architecture; Todo lab for diagrams; Customer support ticketing system assignment for your reference design.",
-      "description": "Reference architecture, permissions, cost, and decisions.",
-      "outcomes": [
-        "Document end-to-end architecture for Customer support ticketing system",
-        "Define role-based FAQ access on the server",
-        "Estimate monthly AI cost and record one architecture decision"
-      ],
-      "readyWhen": "Diagram, FAQ tags, cost estimate, and ADR are documented and explainable.",
-      "reads": [
-        {
-          "slug": "recap-and-architecture-goals",
-          "type": "read",
-          "title": "Recap and architecture goals",
-          "minutes": 12
+          "title": "Assignment: Add the ask panel to the UI"
         },
         {
-          "slug": "reference-architecture",
-          "type": "read",
-          "title": "Reference architecture",
-          "minutes": 12
-        },
-        {
-          "slug": "permissions-and-trust-boundaries",
-          "type": "read",
-          "title": "Permissions and trust boundaries",
-          "minutes": 12
-        },
-        {
-          "slug": "cost-latency-and-architecture-decisions",
-          "type": "read",
-          "title": "Cost, latency and architecture decisions",
-          "minutes": 12
-        },
-        {
-          "slug": "review-and-assignment-brief",
-          "type": "read",
-          "title": "Review and assignment brief",
-          "minutes": 12
-        }
-      ],
-      "practise": [
-        {
-          "slug": "lab-3-diagram-tags-cost-and-adr",
-          "type": "lab",
-          "title": "Lab 10: Todo architecture and ADR",
-          "minutes": 18
-        },
-        {
-          "slug": "update-the-architecture-pack",
+          "slug": "assignment-ai-backend",
           "type": "assignment",
-          "title": "Assignment 10: Update the architecture pack",
-          "minutes": 12
-        }
-      ]
-    },
-    {
-      "slug": "development-backend",
-      "name": "Development: Backend",
-      "icon": "code",
-      "color": "#27c4c4",
-      "weeksLabel": "Section 2",
-      "sectionLabel": "Section 2",
-      "hours": 4,
-      "cardBlurb": "Todo lab: FastAPI backend with tutor. Assignment: Customer support ticketing system startup and tests on your own.",
-      "description": "Tutored Todo lab for FastAPI, data, and tests. Assignment: Customer support ticketing system backend run and test plan independently.",
-      "outcomes": [
-        "Build the Todo API with your tutor",
-        "Complete Customer support ticketing system backend startup and tests solo",
-        "Document staff vs admin server checks before pilot"
-      ],
-      "readyWhen": "Todo backend lab passes checkpoints; Customer support ticketing system assignment shows local API run and test notes.",
-      "reads": [
-        {
-          "slug": "recap-and-development-plan",
-          "type": "read",
-          "title": "Recap and development plan",
-          "minutes": 12
+          "title": "Assignment: Add POST /ask to the API"
         },
         {
-          "slug": "backend-module",
-          "type": "read",
-          "title": "Backend module",
-          "minutes": 12
-        },
-        {
-          "slug": "database-and-faq-data",
-          "type": "read",
-          "title": "Database and FAQ data",
-          "minutes": 12
-        },
-        {
-          "slug": "review-and-assignment-brief-session-4",
-          "type": "read",
-          "title": "Review and assignment brief (Session 4)",
-          "minutes": 12
-        }
-      ],
-      "practise": [
-        {
-          "slug": "lab-4-application-skeleton",
-          "type": "lab",
-          "title": "Lab 11: Todo FastAPI backend",
-          "minutes": 103
-        },
-        {
-          "slug": "startup-instructions-and-tests",
+          "slug": "assignment-ai-local-deploy",
           "type": "assignment",
-          "title": "Assignment 11: Startup instructions and tests",
-          "minutes": 89
-        }
-      ]
-    },
-    {
-      "slug": "development-frontend",
-      "name": "Development: Frontend",
-      "icon": "monitor",
-      "color": "#5ad4c4",
-      "weeksLabel": "Section 2",
-      "sectionLabel": "Section 2",
-      "hours": 3,
-      "cardBlurb": "Todo lab: React UI with tutor. Assignment: connect RAG, fix tests, and validate Customer support ticketing system UI solo.",
-      "description": "Tutored Todo lab for React UI. Assignment: Customer support ticketing system frontend, RAG hooks, and fix loops on your own.",
-      "outcomes": [
-        "Build the Todo UI in lab with your tutor",
-        "Complete Customer support ticketing system UI and regression checks independently",
-        "Use prompt → checkpoint → fix when builds fail"
-      ],
-      "readyWhen": "Todo UI lab passes checkpoints; Customer support ticketing system assignment shows UI wired and regression notes.",
-      "reads": [
-        {
-          "slug": "frontend-module",
-          "type": "read",
-          "title": "Frontend module",
-          "minutes": 9
-        },
-        {
-          "slug": "recap-and-development-status",
-          "type": "read",
-          "title": "Recap and development status",
-          "minutes": 9
-        },
-        {
-          "slug": "rag-integration",
-          "type": "read",
-          "title": "RAG integration",
-          "minutes": 9
-        },
-        {
-          "slug": "no-answer-and-permission-behaviour",
-          "type": "read",
-          "title": "No-answer and permission behaviour",
-          "minutes": 9
-        },
-        {
-          "slug": "regression-test-design",
-          "type": "read",
-          "title": "Regression test design",
-          "minutes": 9
-        },
-        {
-          "slug": "review-and-assignment-brief-session-5",
-          "type": "read",
-          "title": "Review and assignment brief (Session 5)",
-          "minutes": 9
-        }
-      ],
-      "practise": [
-        {
-          "slug": "lab-5-connect-rag-and-test",
-          "type": "lab",
-          "title": "Lab 12: Todo React UI",
-          "minutes": 73
-        },
-        {
-          "slug": "fix-a-failed-test-and-rerun",
-          "type": "assignment",
-          "title": "Assignment 12: Fix a failed test and rerun",
-          "minutes": 53
-        }
-      ]
-    },
-    {
-      "slug": "deployment",
-      "name": "Deployment",
-      "icon": "cloud-upload",
-      "color": "#7a8cff",
-      "weeksLabel": "Section 2",
-      "sectionLabel": "Section 2",
-      "hours": 3,
-      "cardBlurb": "Todo labs: local, Docker, Render POC, and production. Customer support ticketing system assignments: pilot and rollout checklists.",
-      "description": "Local run through Docker, Render POC, and production hardening—secrets, runbooks, and operations.",
-      "outcomes": [
-        "Distinguish development, MVP/POC, and production environments",
-        "Deploy Customer support ticketing system to Render or AWS with secrets outside Git",
-        "Run pilot regression and author runbook for common failures"
-      ],
-      "readyWhen": "POC and production URLs work, pilots are scored, secrets are in env config, and runbook is peer-tested.",
-      "reads": [
-        {
-          "slug": "recap-and-environment-readiness",
-          "type": "read",
-          "title": "Recap and environment readiness",
-          "minutes": 10
-        },
-        {
-          "slug": "development-vs-mvp-poc-vs-production",
-          "type": "read",
-          "title": "Development vs MVP/POC vs production",
-          "minutes": 10
-        },
-        {
-          "slug": "repeatable-local-run",
-          "type": "read",
-          "title": "Docker: repeatable local run",
-          "minutes": 10
-        },
-        {
-          "slug": "render-poc-deployment",
-          "type": "read",
-          "title": "Render POC deployment (after Docker)",
-          "minutes": 10
-        },
-        {
-          "slug": "pilot-feedback-and-triage",
-          "type": "read",
-          "title": "Pilot feedback and triage",
-          "minutes": 10
-        },
-        {
-          "slug": "wrap-up-and-assignment-brief",
-          "type": "read",
-          "title": "Wrap-up and assignment brief",
-          "minutes": 10
-        },
-        {
-          "slug": "recap-poc-to-production",
-          "type": "read",
-          "title": "Recap: POC to production",
-          "minutes": 10
-        },
-        {
-          "slug": "deployment-fundamentals",
-          "type": "read",
-          "title": "Deployment fundamentals",
-          "minutes": 10
-        },
-        {
-          "slug": "logging-monitoring-and-errors",
-          "type": "read",
-          "title": "Logging, monitoring and errors",
-          "minutes": 10
-        },
-        {
-          "slug": "review-and-assignment-brief",
-          "type": "read",
-          "title": "Review and assignment brief",
-          "minutes": 7
-        }
-      ],
-      "practise": [
-        {
-          "slug": "lab-6-poc-hardening",
-          "type": "lab",
-          "title": "Lab 13: Todo deploy (local, Docker, Render)",
-          "minutes": 40
-        },
-        {
-          "slug": "staging-checklist-and-pilot-plan",
-          "type": "assignment",
-          "title": "Assignment 13: Staging checklist and pilot plan",
-          "minutes": 20
-        },
-        {
-          "slug": "lab-7a-production-deployment",
-          "type": "lab",
-          "title": "Lab 14: Todo production on Render",
-          "minutes": 14
-        },
-        {
-          "slug": "runbook-and-pre-rollout-checklist",
-          "type": "assignment",
-          "title": "Assignment 14: Runbook and pre-rollout checklist",
-          "minutes": 9
+          "title": "Assignment: Local Docker still runs with /ask"
         }
       ]
     },
@@ -960,11 +889,11 @@
       "name": "Langfuse, evals, observability and guardrails",
       "icon": "building",
       "color": "#ff5fa8",
-      "weeksLabel": "Section 2",
-      "sectionLabel": "Section 2",
-      "hours": 1.5,
-      "cardBlurb": "Todo lab: Langfuse traces and eval snapshot. Customer support ticketing system assignment: security, guardrails evidence, and sponsor readout.",
-      "description": "Langfuse observability, regression evals, guardrails evidence, IT security questionnaire, and sponsor handover.",
+      "weeksLabel": "Section 3",
+      "sectionLabel": "Section 3",
+      "hours": 4,
+      "cardBlurb": "Add Langfuse traces and guardrails to the FAQ assistant on the app you already run locally.",
+      "description": "Trace POST /ask and block the assistant from creating tickets or answering when it is not sure.",
       "outcomes": [
         "Complete IT security questionnaire with evidence",
         "Configure Langfuse for traces and regression eval visibility",
@@ -975,40 +904,85 @@
         {
           "slug": "recap-and-handover-goals",
           "type": "read",
-          "title": "Recap and handover goals",
-          "minutes": 9
+          "title": "Recap and handover goals"
         },
         {
           "slug": "it-security-questionnaire",
           "type": "read",
-          "title": "IT security questionnaire",
-          "minutes": 9
+          "title": "IT security questionnaire"
         },
         {
           "slug": "langfuse-traces-and-evaluations",
           "type": "read",
-          "title": "Langfuse: traces and evaluations",
-          "minutes": 9
+          "title": "Langfuse: traces and evaluations"
         },
         {
           "slug": "capstone-style-readout-and-close",
           "type": "read",
-          "title": "Capstone-style readout and close",
-          "minutes": 9
+          "title": "Capstone-style readout and close"
         }
       ],
       "practise": [
         {
           "slug": "lab-8a-observability-and-eval-evidence",
           "type": "lab",
-          "title": "Lab 15: Todo tracing (Langfuse)",
-          "minutes": 28
+          "title": "Lab: Trace POST /ask with Langfuse"
         },
         {
           "slug": "handover-package-and-sponsor-readout",
           "type": "assignment",
-          "title": "Assignment 15: Handover package and sponsor readout",
-          "minutes": 26
+          "title": "Assignment: Guardrails on the FAQ assistant"
+        }
+      ]
+    },
+    {
+      "slug": "cloud-deployment",
+      "name": "Cloud deployment: Docker and Render",
+      "icon": "cloud-upload",
+      "color": "#7a8cff",
+      "weeksLabel": "Section 3",
+      "sectionLabel": "Section 3",
+      "hours": 4,
+      "cardBlurb": "Put the finished app online: Docker image plus Render, after AI and guardrails already work locally.",
+      "description": "Deploy the same ticketing app, including /ask, with secrets kept on the host.",
+      "outcomes": [
+        "Build a Docker image of the finished app",
+        "Deploy it to Render",
+        "Smoke-test sign-in, create ticket, and one question"
+      ],
+      "readyWhen": "A public URL serves the app. Sign-in, create ticket, and /ask all work.",
+      "reads": [
+        {
+          "slug": "render-poc-deployment",
+          "type": "read",
+          "title": "Render POC deployment (after Docker)"
+        },
+        {
+          "slug": "pilot-feedback-and-triage",
+          "type": "read",
+          "title": "Pilot feedback and triage"
+        },
+        {
+          "slug": "wrap-up-and-assignment-brief",
+          "type": "read",
+          "title": "Wrap-up and assignment brief"
+        },
+        {
+          "slug": "recap-poc-to-production",
+          "type": "read",
+          "title": "Recap: POC to production"
+        }
+      ],
+      "practise": [
+        {
+          "slug": "lab-6b-render-poc",
+          "type": "lab",
+          "title": "Lab 13b: Render POC checklist"
+        },
+        {
+          "slug": "lab-7a-production-deployment",
+          "type": "lab",
+          "title": "Lab 14: Production pilot checklist"
         }
       ]
     },
@@ -1017,8 +991,8 @@
       "name": "Capstone: E-commerce Fullstack Agentic RAG",
       "icon": "trophy",
       "color": "#27d3e0",
-      "weeksLabel": "Section 3",
-      "sectionLabel": "Section 3",
+      "weeksLabel": "Section 4",
+      "sectionLabel": "Section 4",
       "hours": 10,
       "cardBlurb": "One integrated storefront: full-stack commerce, multi-agent assistant, agentic RAG with ChromaDB, deployment.",
       "description": "A single e-commerce application that combines React, FastAPI, PostgreSQL, LangGraph agents, and ChromaDB-backed product-manual RAG.",
@@ -1033,26 +1007,22 @@
         {
           "slug": "module-1-fullstack-commerce",
           "type": "read",
-          "title": "Module 1: Full-stack e-commerce foundation",
-          "minutes": 180
+          "title": "Module 1: Full-stack e-commerce foundation"
         },
         {
           "slug": "module-2-multi-agent-store-assistant",
           "type": "read",
-          "title": "Module 2: Multi-agent store assistant",
-          "minutes": 180
+          "title": "Module 2: Multi-agent store assistant"
         },
         {
           "slug": "module-3-agentic-rag-product-manuals",
           "type": "read",
-          "title": "Module 3: Agentic RAG for product manuals",
-          "minutes": 180
+          "title": "Module 3: Agentic RAG for product manuals"
         },
         {
           "slug": "module-4-deployment-and-demo",
           "type": "read",
-          "title": "Module 4: Deployment and demo handover",
-          "minutes": 60
+          "title": "Module 4: Deployment and demo handover"
         }
       ],
       "practise": []

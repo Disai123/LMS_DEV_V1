@@ -127,12 +127,40 @@
       ]
     }
   },
-  "software-engineering/fde-role-sdlc-and-how-this-course-flows": {
-    "summary": "What a Forward Deployed Engineer does, the SDLC stages you will practise, and how Section 1 (foundations), Section 2 (customer delivery), and Section 3 (capstone) fit together.",
+  "software-engineering/the-app-you-will-build": {
+    "summary": "A short look at the customer support ticketing system you will design and build from Stage 2, before you practise Python and prompts.",
     "sections": [
       {
         "heading": "Overview",
-        "body": "This hour sets context before Python and FastAPI. You are learning how real customer engagements run—not building the Customer support ticketing system app yet."
+        "body": "This course builds one app: a **customer support ticketing system** for a retail chain. Store staff open IT tickets. IT admins manage the queue. You do not build it in Stage 1. Stage 1 is the skills. Stage 2 starts the real app."
+      },
+      {
+        "heading": "What the first version does",
+        "body": "- **Login** so a person can enter the app.\n- **Ticket list** so they can see open work.\n- **Create ticket** so staff can report a problem (POS, scanner, Wi-Fi, printer).\n- Four later modules on the same app: **roles**, **status** (open → in progress → resolved), **cancel and soft-delete**, and **priority and category**."
+      },
+      {
+        "heading": "What you add after the app runs locally",
+        "body": "- An **FAQ assistant** on the same screens. It cites approved docs and suggests opening a ticket when it is not sure.\n- **Traces and guardrails** so you can see what the assistant did and stop unsafe actions.\n- **Render** so the finished app has a public URL.\n- The **capstone** is a separate e-commerce app. It is not this ticketing system."
+      },
+      {
+        "heading": "Where each piece is built",
+        "body": "- **Stage 1** — Python, a small API, and prompt writing. Same skills, not the product yet.\n- **Stages 2–4** — Requirements, screens, and architecture for login, list, and create ticket.\n- **Stages 5–6** — Frontend, then backend.\n- **Stage 7** — Run it on your machine with Git and Docker.\n- **Stage 8** — Add the FAQ assistant with the same SDLC steps.\n- **Stage 9** — Langfuse traces and guardrails.\n- **Stage 10** — Deploy that app to Render.\n- **Stage 11** — E-commerce capstone."
+      }
+    ],
+    "typeExtras": {
+      "objectives": [
+        "Name who uses the ticketing app and what the first three screens are",
+        "Say which stage starts the real build",
+        "Tell a teammate that the FAQ assistant and Render come after the app already works locally"
+      ]
+    }
+  },
+  "software-engineering/fde-role-sdlc-and-how-this-course-flows": {
+    "summary": "What a Forward Deployed Engineer does, and how Stage 1 skills feed the ticketing app you will see next.",
+    "sections": [
+      {
+        "heading": "Overview",
+        "body": "This read is the job and the path. Next you will see the customer support ticketing system this course builds. Stage 1 still practises Python and FastAPI on small exercises. Stage 2 is where you write the first requirements for that app."
       },
       {
         "heading": "What an FDE does",
@@ -140,14 +168,14 @@
       },
       {
         "heading": "SDLC in this course",
-        "body": "- **Discover & requirements** — Stages 3–4 (business, UI/UX).\n- **Architecture** — Stage 5.\n- **Build & test** — Stage 6.\n- **Pilot & production** — Stages 7–8.\n- **Operate & handover** — Stage 9.\n- **Capstone** — Stage 10 applies everything on e-commerce projects."
+        "body": "- **Stage 1** — Skills: Python, FastAPI, prompts.\n- **Stages 2–4** — Business requirements, UI, architecture for the ticketing app.\n- **Stages 5–7** — Frontend, backend, local Git and Docker.\n- **Stages 8–10** — FAQ assistant, traces and guardrails, then Render.\n- **Stage 11** — Separate e-commerce capstone."
       }
     ],
     "typeExtras": {
       "objectives": [
         "Explain what an FDE does in plain language",
-        "Name the main SDLC phases you will practise from Stage 3 onward",
-        "Describe how Section 1 skills (Python and FastAPI) connect to the Customer support ticketing system customer flow and capstone"
+        "Name the path from Stage 1 skills to the ticketing app, then AI, then Render",
+        "Describe how Python and FastAPI in this stage connect to the ticketing API you will build later"
       ]
     }
   },
@@ -226,5 +254,14 @@
         "Why should a 401 error never be retried?"
       ]
     }
+  },
+  "software-engineering/prompt-engineering": {
+    "summary": "Write a prompt that names the file and the exact output, then fix it when the result is wrong.",
+    "sections": [
+      {
+        "heading": "Overview",
+        "body": "A useful prompt says what to create, which file to use, and what the result must look like. When it fails, paste the error and ask for the smallest fix. You will practise that in the lab on this stage, before the ticketing app starts."
+      }
+    ]
   }
 }

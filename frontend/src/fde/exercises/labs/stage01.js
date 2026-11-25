@@ -13,7 +13,6 @@ export const stage01Labs = {
     track: 'foundation',
     type: 'prompt-lab',
     title: 'Lab 0: Python basics',
-    duration: '40 min',
     beforeYouStart: FOUNDATION_START,
     glossary: [
       {
@@ -114,7 +113,6 @@ One line saying what changed.`,
     track: 'foundation',
     type: 'prompt-lab',
     title: 'Lab 1A: Create a simple API',
-    duration: '45 min',
     beforeYouStart: FOUNDATION_START,
     glossary: [
       {
@@ -195,7 +193,6 @@ One line saying what changed.`,
     track: 'foundation',
     type: 'prompt-lab',
     title: 'Lab 1B: FastAPI validation and testing',
-    duration: '45 min',
     prerequisites: ['Typing, Pydantic and async', 'Lab 1A: Create a simple API'],
     beforeYouStart: FOUNDATION_START,
     glossary: [
@@ -283,7 +280,6 @@ One line saying what changed.`,
     track: 'foundation-assignment',
     type: 'prompt-lab',
     title: 'Assignment 1: Harden the API script',
-    duration: '60 min',
     prerequisites: [
       'Lab 1A: Create a simple API',
       'Lab 1B: FastAPI validation and testing',
@@ -400,5 +396,50 @@ Reply with only the name of the file created and one line about what it does. Do
       ),
     ],
     checkoutQuestion: 'Why should a 401 error never be retried?',
+  },
+
+  'software-engineering/lab-prompt-write-and-fix': {
+    track: 'foundation',
+    type: 'prompt-lab',
+    title: 'Lab: Write a prompt and fix it',
+    beforeYouStart: FOUNDATION_START,
+    glossary: GLOSSARY_COMMON,
+    labContext: 'Write one prompt, run it, then fix it when the answer is wrong. You will use this same skill on the ticketing app from Stage 2.',
+    whatYouLearn: [
+      'A prompt names the file, the task, and what the result must look like.',
+      'A fix prompt pastes the error and asks for the smallest change.',
+    ],
+    prompts: [
+      {
+        step: 1,
+        label: 'Write the prompt',
+        whereToRun: 'AI tool',
+        prompt: `## Task
+Create notes.py that prints exactly these two lines:
+Shop open: 6 days
+Fruits: apple, banana
+
+## Output
+- python notes.py prints those two lines and nothing else.`,
+      },
+      {
+        step: 2,
+        label: 'Fix it',
+        whereToRun: 'AI tool',
+        prompt: `## Task
+notes.py did not print the two lines. Error or wrong output:
+<paste what you saw>
+
+Change only what is needed so python notes.py prints:
+Shop open: 6 days
+Fruits: apple, banana
+
+## Output
+- The corrected notes.py
+- One sentence saying what was wrong.`,
+      },
+    ],
+    acceptanceCriteria: ['notes.py prints the two lines', 'The fix prompt names the error you pasted'],
+    troubleshooting: [],
   },
 }
