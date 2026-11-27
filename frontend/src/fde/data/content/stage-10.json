@@ -1,4 +1,24 @@
 {
+  "capstone-fde/project-overview-ecommerce": {
+    "summary": "Independent capstone (~5h): one e-commerce app with commerce, multi-agent store assistant, and product-manual RAG.",
+    "sections": [
+      {
+        "heading": "What you build",
+        "body": "A single **e-commerce** application with:\n- **Module 1** — React + FastAPI + PostgreSQL shopper journey (no AI).\n- **Module 2** — LangGraph multi-agent **store assistant** with scoped tools.\n- **Module 3** — **ChromaDB** agentic RAG over product manuals (citations, refusal).\n- **Module 4** — Runnable demo, smoke tests, handover story.\n\nOpen each module **overview** read, then complete the matching **Assignment** with numbered steps. Submit using the final submission assignment."
+      },
+      {
+        "heading": "How to work through it",
+        "body": "1. Read module overview → 2. Complete assignment steps on your own → 3. Mark done → 4. Repeat → 5. Submission package.\n\nThis is separate from the ticketing app in Stages 2–10."
+      }
+    ],
+    "typeExtras": {
+      "objectives": [
+        "Name the four modules and what each adds",
+        "Complete assignments in order without tutor prompts",
+        "Prepare a submission reviewers can run from README"
+      ]
+    }
+  },
   "capstone-fde/module-1-fullstack-commerce": {
     "summary": "Build and verify the commerce backbone—React storefront, FastAPI services, and PostgreSQL—before any AI layers.",
     "sections": [

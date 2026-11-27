@@ -2,11 +2,12 @@
   "hero": {
     "eyebrow": "Forward Deployed Engineering",
     "title": "Forward Deployed Engineer Roadmap",
-    "subtitle": "One ticketing app, in order: learn FDE, Python, and prompts; build the app through local Docker; add an FAQ assistant; add traces and guardrails; then deploy to Render. The capstone is a separate e-commerce app."
+    "subtitle": "One ticketing app through Render, then two independent capstones: e-commerce Fullstack Agentic RAG and an MCP-based full-stack trip planner (~5h each)."
   },
   "chips": [
     "4 Sections",
-    "11 Stages",
+    "12 Stages",
+    "2 Capstones",
     "60 hours",
     "One ticketing app",
     "Module assignments"
@@ -26,7 +27,7 @@
     },
     {
       "label": "Section 4 · 10 h",
-      "detail": "Stage 11: E-commerce capstone"
+      "detail": "Stages 11–12: Two capstones (~5h each) — e-commerce and MCP trip planner"
     }
   ],
   "capabilities": [
@@ -37,16 +38,16 @@
     "Develop, test, and harden customer solutions locally with a 20-question regression set",
     "Deploy to Render or AWS with secrets in env, Langfuse traces/evals, and incident runbooks",
     "Complete IT security questionnaires, run sponsor readouts, and deliver production handover packages",
-    "Deliver one integrated e-commerce capstone: full-stack commerce, multi-agent store assistant, and agentic RAG in a single application"
+    "Deliver two capstones: integrated e-commerce with agents and RAG, plus an MCP-based full-stack trip planner"
   ],
   "faq": [
     {
       "question": "How long does this roadmap take?",
-      "answer": "60 hours: Stage 1 foundations and prompts (5h), the ticketing app through local Docker (21h), AI plus guardrails plus Render (24h), and the e-commerce capstone (10h)."
+      "answer": "60 hours: Stage 1 foundations (5h), ticketing app through local Docker (21h), AI plus guardrails plus Render (24h), and two capstones totalling 10h (~5h each)."
     },
     {
       "question": "What does the roadmap cover?",
-      "answer": "Eleven stages on one story. You learn FDE, Python, and prompts, build a ticketing app locally, add an FAQ assistant with the same SDLC steps, add traces and guardrails, deploy that app, then complete an e-commerce capstone."
+      "answer": "Twelve stages: ticketing storyline through Render, then two independent capstone projects with step-by-step submission requirements."
     },
     {
       "question": "How do labs and assignments work?",
@@ -58,11 +59,11 @@
     },
     {
       "question": "How are the 60 hours split?",
-      "answer": "Stage 1 is 5h. BRD 2h, UI 2h, architecture 2h, frontend 5h, backend 6h, local Git and Docker 4h. AI engineering 16h, observability and guardrails 4h, Render 4h. Capstone 10h."
+      "answer": "Stage 1 is 5h. BRD 2h, UI 2h, architecture 2h, frontend 5h, backend 6h, local Git and Docker 4h. AI engineering 16h, observability and guardrails 4h, Render 4h. Capstones 10h total (5h + 5h)."
     },
     {
       "question": "What is the capstone?",
-      "answer": "The last 10 hours are a separate e-commerce application: full-stack shop, multi-agent assistant, product-manual RAG, and a demo. It is not the ticketing app."
+      "answer": "Section 4 is 10 hours total for two required projects (~5h each): (1) E-commerce Fullstack Agentic RAG, (2) MCP-based full-stack trip planner. Each has numbered build steps and a submission checklist. Neither capstone is the ticketing app."
     },
     {
       "question": "Is progress saved? Do I need an account?",
@@ -70,35 +71,48 @@
     }
   ],
   "capstone": {
-    "title": "Section 3: Capstone (10h)",
-    "intro": "One e-commerce Fullstack Agentic RAG application in four modules: full-stack commerce, multi-agent store assistant, agentic product-manual RAG with ChromaDB, then deployment and demo. Each module covers what you will do and what you will learn.",
-    "deliverables": [
-      "Module 1: Full-stack commerce foundation — React, FastAPI, PostgreSQL, customer journey",
-      "Module 2: Multi-agent store assistant — LangGraph orchestrator and specialist agents",
-      "Module 3: Agentic RAG — product manuals, ChromaDB, cited answers, refusal behavior",
-      "Module 4: Deployment and demo — repeatable run, POC URL, smoke tests, handover narrative"
-    ],
-    "strongWork": [
-      {
-        "title": "Full-stack commerce verified first",
-        "body": "Browse, cart, checkout, and order persistence in PostgreSQL are tested before AI layers are added."
-      },
-      {
-        "title": "Clear agent responsibilities",
-        "body": "LangGraph orchestrator routes to specialist agents with scoped database tool permissions and clear boundaries."
-      },
-      {
-        "title": "Grounded RAG retrieval",
-        "body": "ChromaDB retrieval over approved manuals provides citations and explicit \"I don’t know\" refusal behavior without cart mutations."
-      },
-      {
-        "title": "Single unified interface",
-        "body": "One React client and FastAPI service cleanly separating store actions and product manual assistance modes."
-      }
-    ],
+    "title": "Section 4: Capstones (10h)",
+    "intro": "Two required projects (~5 hours each). Each has overview reads, numbered phase assignments, and a submission checklist. Build and submit independently.",
+    "deliverables": [],
+    "strongWork": [],
     "startStageSlug": "capstone-fde",
-    "startItemSlug": "module-1-fullstack-commerce"
+    "startItemSlug": "project-overview-ecommerce"
   },
+  "capstones": [
+    {
+      "id": "ecommerce",
+      "title": "E-commerce Fullstack Agentic RAG",
+      "hours": 5,
+      "intro": "React storefront, FastAPI, PostgreSQL, LangGraph store agents, ChromaDB product-manual RAG, then demo.",
+      "stack": ["React", "FastAPI", "PostgreSQL", "LangGraph", "ChromaDB"],
+      "color": "#27d3e0",
+      "startStageSlug": "capstone-fde",
+      "startItemSlug": "project-overview-ecommerce",
+      "deliverables": [
+        "Module 1: Commerce without AI",
+        "Module 2: Multi-agent store assistant",
+        "Module 3: Agentic RAG with citations",
+        "Module 4: Deployment and demo",
+        "Submission package (repo + SUBMISSION.md)"
+      ]
+    },
+    {
+      "id": "trip-planner",
+      "title": "MCP-based full-stack trip planner",
+      "hours": 5,
+      "intro": "Map-first React UI, FastAPI, LangGraph agent, FastMCP tools for places, weather, flights, and hotels.",
+      "stack": ["React", "Vite", "FastAPI", "LangGraph", "MCP", "Leaflet"],
+      "color": "#7a8cff",
+      "startStageSlug": "capstone-trip-planner",
+      "startItemSlug": "project-overview",
+      "deliverables": [
+        "Phases 1–2: Frontend and API client",
+        "Phases 3–4: LangGraph and MCP tools",
+        "Phase 5: End-to-end flows",
+        "Submission package (repo + architecture mapping)"
+      ]
+    }
+  ],
   "stages": [
     {
       "slug": "software-engineering",
@@ -434,11 +448,11 @@
       "cardBlurb": "Labs 11a–11b: React shell and mock list/create; module assignments for priority and lifecycle.",
       "description": "Tutored lab: login, list, create against mock/stub. Assignments extend UI modules before backend implements APIs.",
       "outcomes": [
-        "Build the Todo UI in lab with your tutor",
-        "Complete Customer support ticketing system UI and regression checks independently",
+        "Build the ticketing login, list, and create UI in lab with your tutor",
+        "Extend priority and lifecycle UI modules in the assignments",
         "Use prompt → checkpoint → fix when builds fail"
       ],
-      "readyWhen": "Todo UI lab passes checkpoints; Customer support ticketing system assignment shows UI wired and regression notes.",
+      "readyWhen": "Ticketing UI labs pass checkpoints; module assignments show priority and status controls wired on the same app.",
       "reads": [
         {
           "slug": "frontend-module",
@@ -988,14 +1002,14 @@
     },
     {
       "slug": "capstone-fde",
-      "name": "Capstone: E-commerce Fullstack Agentic RAG",
+      "name": "Capstone 1: E-commerce Fullstack Agentic RAG",
       "icon": "trophy",
       "color": "#27d3e0",
       "weeksLabel": "Section 4",
       "sectionLabel": "Section 4",
-      "hours": 10,
-      "cardBlurb": "One integrated storefront: full-stack commerce, multi-agent assistant, agentic RAG with ChromaDB, deployment.",
-      "description": "A single e-commerce application that combines React, FastAPI, PostgreSQL, LangGraph agents, and ChromaDB-backed product-manual RAG.",
+      "hours": 5,
+      "cardBlurb": "~5h: full-stack shop, multi-agent assistant, ChromaDB RAG, demo — numbered assignments for submission.",
+      "description": "Build one e-commerce app independently: commerce first, then LangGraph store agents, then product-manual RAG, then demo. Complete the phase assignments and submit.",
       "outcomes": [
         "Explain the full-stack shopper journey before AI features are enabled.",
         "Describe multi-agent routing and permissions for store actions.",
@@ -1004,6 +1018,11 @@
       ],
       "readyWhen": "You can walk through all four modules and explain what the one integrated app does in commerce, agent, RAG, and deploy terms.",
       "reads": [
+        {
+          "slug": "project-overview-ecommerce",
+          "type": "read",
+          "title": "Project overview: E-commerce capstone"
+        },
         {
           "slug": "module-1-fullstack-commerce",
           "type": "read",
@@ -1025,7 +1044,91 @@
           "title": "Module 4: Deployment and demo handover"
         }
       ],
-      "practise": []
+      "practise": [
+        {
+          "slug": "assignment-module-1-fullstack-commerce",
+          "type": "assignment",
+          "title": "Assignment: Module 1 — Full-stack commerce"
+        },
+        {
+          "slug": "assignment-module-2-multi-agent-store-assistant",
+          "type": "assignment",
+          "title": "Assignment: Module 2 — Multi-agent store assistant"
+        },
+        {
+          "slug": "assignment-module-3-agentic-rag-product-manuals",
+          "type": "assignment",
+          "title": "Assignment: Module 3 — Agentic RAG"
+        },
+        {
+          "slug": "assignment-module-4-deployment-and-demo",
+          "type": "assignment",
+          "title": "Assignment: Module 4 — Deployment and demo"
+        },
+        {
+          "slug": "assignment-submission-ecommerce",
+          "type": "assignment",
+          "title": "Submission: E-commerce capstone"
+        }
+      ]
+    },
+    {
+      "slug": "capstone-trip-planner",
+      "name": "Capstone 2: MCP full-stack trip planner",
+      "icon": "trophy",
+      "color": "#7a8cff",
+      "weeksLabel": "Section 4",
+      "sectionLabel": "Section 4",
+      "hours": 5,
+      "cardBlurb": "~5h: React map UI, LangGraph agent, FastMCP tools — follow the architecture diagram and phase assignments.",
+      "description": "Build a trip planner from the architecture diagram: React + Vite frontend, FastAPI, LangGraph TripState agent, MCP tools for OSM, weather, flights, hotels.",
+      "outcomes": [
+        "Map source city to agent state and map UI.",
+        "Wire invoke and search REST endpoints to the frontend.",
+        "Run LangGraph with MCP-backed tools.",
+        "Demo flights, hotels, and failure handling.",
+        "Submit repo and demo script."
+      ],
+      "readyWhen": "A reviewer can run your app locally, see a map flow and one tool-backed answer, and find SUBMISSION.md.",
+      "reads": [
+        {
+          "slug": "project-overview",
+          "type": "read",
+          "title": "Project overview and architecture"
+        }
+      ],
+      "practise": [
+        {
+          "slug": "assignment-phase-frontend",
+          "type": "assignment",
+          "title": "Phase 1: React + Vite frontend"
+        },
+        {
+          "slug": "assignment-phase-api-client",
+          "type": "assignment",
+          "title": "Phase 2: API client"
+        },
+        {
+          "slug": "assignment-phase-backend-agent",
+          "type": "assignment",
+          "title": "Phase 3: FastAPI + LangGraph agent"
+        },
+        {
+          "slug": "assignment-phase-mcp-tools",
+          "type": "assignment",
+          "title": "Phase 4: MCP server and tools"
+        },
+        {
+          "slug": "assignment-phase-integration",
+          "type": "assignment",
+          "title": "Phase 5: End-to-end flows"
+        },
+        {
+          "slug": "assignment-submission",
+          "type": "assignment",
+          "title": "Submission: MCP trip planner"
+        }
+      ]
     }
   ]
 }

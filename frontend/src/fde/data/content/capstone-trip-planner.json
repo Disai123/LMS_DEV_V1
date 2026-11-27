@@ -1,0 +1,30 @@
+{
+  "capstone-trip-planner/project-overview": {
+    "summary": "Build an MCP-based full-stack trip planner: React map UI, FastAPI, LangGraph agent, and FastMCP tools over maps, weather, flights, and hotels.",
+    "sections": [
+      {
+        "heading": "What you build",
+        "body": "A **trip planner** web app. The user sets a **source city**, searches a **destination**, explores places on a **map**, and asks an **AI assistant** for weather, travel hints, **flights**, and **hotels**. The assistant runs through a **LangGraph** loop and calls tools exposed via an **MCP server** (stdio).\n\nYou build independently (~5 hours in Section 4). Open each **Phase** assignment in order; submit when the submission checklist passes."
+      },
+      {
+        "heading": "Architecture (required reference)",
+        "body": "![Trip planner architecture](/fde/trip_planner_multi_agent_architecture.svg)\n\nLayers top to bottom:\n- **Frontend** — Landing, Map (React-Leaflet), Search, Side panel (Markdown), Flights/Hotels actions\n- **API client** — `agentApi.invoke()`, `agentApi.searchPlaces()`\n- **Backend** — FastAPI `POST /api/agent/invoke`, `POST /api/search`, LangGraph (`TripState`, `agent_node`, `tool_node`)\n- **MCP server** — `search_places`, `get_weather`, `get_flight_status`, `search_hotels`\n- **External data** — Nominatim, Open-Meteo, AviationStack, `travel_sample.csv`"
+      },
+      {
+        "heading": "Out of scope (MVP)",
+        "body": "- User accounts and login\n- In-app payments (link out to a booking site if you show hotels)\n- Tutor prompts on the roadmap — use the **numbered phase assignments** only"
+      },
+      {
+        "heading": "Stack",
+        "body": "React + Vite · FastAPI · LangGraph · FastMCP (stdio) · LLM of your choice · React-Leaflet · OpenStreetMap / Open-Meteo / AviationStack (keys in env)"
+      }
+    ],
+    "typeExtras": {
+      "objectives": [
+        "Explain the data flow from map click to MCP tool call",
+        "Name all four MCP tools and what each calls externally",
+        "Follow phases 1–5 in order before submission"
+      ]
+    }
+  }
+}

@@ -8,7 +8,7 @@
       },
       {
         "heading": "Path",
-        "body": "**Reads** = security and observability vocabulary. **Lab 15** = Todo tracing **with tutor**. **Assignment** = Customer support ticketing system security evidence and sponsor readout **on your own**."
+        "body": "**Reads** = security and observability vocabulary. **Lab** = Langfuse tracing on the ticketing `/ask` path **with tutor**. **Assignment** = guardrails and sponsor evidence for Customer support ticketing system **on your own**."
       }
     ],
     "typeExtras": {
@@ -55,16 +55,16 @@
     }
   },
   "enterprise-ai-fde/lab-8a-observability-and-eval-evidence": {
-    "summary": "Tutored lab: Todo traces and evaluation snapshot (panel below).",
+    "summary": "Tutored lab: ticketing traces and evaluation snapshot (panel below).",
     "sections": [
       {
         "heading": "Overview",
-        "body": "Wire or inspect tracing on Todo first (smaller surface). Capture one trace screenshot and one eval failure you can explain."
+        "body": "Wire or inspect tracing on Customer support ticketing system `POST /ask`. Capture one trace screenshot and one eval failure you can explain."
       }
     ],
     "typeExtras": {
       "objectives": [
-        "Define which Todo API spans you would trace (validation, DB write, etc.).",
+        "Define which `/ask` spans you would trace (retrieval, model, total_ms).",
         "List Langfuse env vars and flush behavior without exposing secrets.",
         "Connect tracing to debugging real latency and failure issues."
       ]
@@ -95,8 +95,8 @@
         "body": "Security questionnaire evidence, trace/eval snapshot, README, architecture diagram, runbook, and a five-minute sponsor readout script for Customer support ticketing system."
       },
       {
-        "heading": "Skills from Todo",
-        "body": "Mirror Lab 15 structure but every artifact describes Customer support ticketing system URLs, RBAC, and evaluation results."
+        "heading": "Skills from the observability lab",
+        "body": "Mirror the lab structure; every artifact describes Customer support ticketing system URLs, RBAC, and evaluation results."
       },
       {
         "heading": "Due",

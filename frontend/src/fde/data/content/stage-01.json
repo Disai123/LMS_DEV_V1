@@ -140,11 +140,11 @@
       },
       {
         "heading": "What you add after the app runs locally",
-        "body": "- An **FAQ assistant** on the same screens. It cites approved docs and suggests opening a ticket when it is not sure.\n- **Traces and guardrails** so you can see what the assistant did and stop unsafe actions.\n- **Render** so the finished app has a public URL.\n- The **capstone** is a separate e-commerce app. It is not this ticketing system."
+        "body": "- An **FAQ assistant** on the same screens. It cites approved docs and suggests opening a ticket when it is not sure.\n- **Traces and guardrails** so you can see what the assistant did and stop unsafe actions.\n- **Render** so the finished app has a public URL.\n- **Section 4 capstones** are separate: e-commerce Fullstack Agentic RAG and an MCP trip planner. They are not this ticketing system."
       },
       {
         "heading": "Where each piece is built",
-        "body": "- **Stage 1** — Python, a small API, and prompt writing. Same skills, not the product yet.\n- **Stages 2–4** — Requirements, screens, and architecture for login, list, and create ticket.\n- **Stages 5–6** — Frontend, then backend.\n- **Stage 7** — Run it on your machine with Git and Docker.\n- **Stage 8** — Add the FAQ assistant with the same SDLC steps.\n- **Stage 9** — Langfuse traces and guardrails.\n- **Stage 10** — Deploy that app to Render.\n- **Stage 11** — E-commerce capstone."
+        "body": "- **Stage 1** — Python, a small API, and prompt writing. Same skills, not the product yet.\n- **Stages 2–4** — Requirements, screens, and architecture for login, list, and create ticket.\n- **Stages 5–6** — Frontend, then backend.\n- **Stage 7** — Run it on your machine with Git and Docker.\n- **Stage 8** — Add the FAQ assistant with the same SDLC steps.\n- **Stage 9** — Langfuse traces and guardrails.\n- **Stage 10** — Deploy that app to Render.\n- **Stages 11–12** — Two capstones (~5h each): e-commerce and MCP trip planner."
       }
     ],
     "typeExtras": {
@@ -168,7 +168,7 @@
       },
       {
         "heading": "SDLC in this course",
-        "body": "- **Stage 1** — Skills: Python, FastAPI, prompts.\n- **Stages 2–4** — Business requirements, UI, architecture for the ticketing app.\n- **Stages 5–7** — Frontend, backend, local Git and Docker.\n- **Stages 8–10** — FAQ assistant, traces and guardrails, then Render.\n- **Stage 11** — Separate e-commerce capstone."
+        "body": "- **Stage 1** — Skills: Python, FastAPI, prompts.\n- **Stages 2–4** — Business requirements, UI, architecture for the ticketing app.\n- **Stages 5–7** — Frontend, backend, local Git and Docker.\n- **Stages 8–10** — FAQ assistant, traces and guardrails, then Render.\n- **Stages 11–12** — E-commerce and MCP trip planner capstones (independent submission)."
       }
     ],
     "typeExtras": {

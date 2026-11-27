@@ -1,10 +1,10 @@
 {
   "deployment/recap-and-environment-readiness": {
-    "summary": "Check you are ready for deploy: Todo Lab 6 done or planned; Customer support ticketing system assignment next.",
+    "summary": "Check you are ready for local deploy of the customer support ticketing system: labs done or planned; module assignments next.",
     "sections": [
       {
         "heading": "Overview",
-        "body": "List anything blocking a POC: missing Docker, failing tests, unclear env vars. Tutor helps on Todo lab; Customer support ticketing system deploy is your assignment."
+        "body": "List anything blocking a local run: missing Docker, failing tests, unclear env vars. Tutor helps in the deploy labs; module assignments extend the same ticketing app."
       }
     ]
   },
@@ -13,29 +13,29 @@
     "sections": [
       {
         "heading": "Three environments",
-        "body": "- **Development:** fast changes on localhost (Todo labs, early Customer support ticketing system).\n- **POC / MVP:** shared pilot URL (Render), limited users.\n- **Production:** stricter secrets, monitoring, runbooks (Stage 8+)."
+        "body": "- **Development:** fast changes on localhost for the customer support ticketing system.\n- **POC / MVP:** shared pilot URL (Render), limited users.\n- **Production:** stricter secrets, monitoring, runbooks (later cloud stage)."
       }
     ]
   },
   "deployment/repeatable-local-run": {
-    "summary": "Why Docker matters—and where Todo lab vs Customer support ticketing system assignment fit.",
+    "summary": "Why Docker matters for the customer support ticketing system labs and assignments.",
     "sections": [
       {
         "heading": "Customer support ticketing system (what the client needs)",
-        "body": "Pilot stores need the same stack everywhere: API, chat UI, database. Docker Compose is the standard way to run that stack."
+        "body": "Pilot stores need the same stack everywhere: API, UI, database. Docker Compose is the standard way to run that stack."
       },
       {
-        "heading": "Todo lab (where you learn)",
-        "body": "Open **Lab 6: Todo deploy** in this stage. You will practice local run, hello-world, compose, and Render POC on the **Todo** app with your tutor."
+        "heading": "Deploy labs (where you learn)",
+        "body": "Open the local Git and Docker labs in this stage. Practice local run, compose, and smoke checks on the **customer support ticketing system** with your tutor."
       }
     ]
   },
   "deployment/render-poc-deployment": {
-    "summary": "Render hosting concepts—prompts live on Lab 6 (Todo) and the staging assignment (Customer support ticketing system).",
+    "summary": "Render hosting concepts—practice in cloud-stage labs; staging notes for the ticketing app.",
     "sections": [
       {
         "heading": "Overview",
-        "body": "Render builds and runs your API and static site. Set `healthCheckPath`, build commands, and env vars in the dashboard.\n\n- **Todo:** Lab 6 step 4 (with tutor)\n- **Customer support ticketing system:** Assignment *Staging checklist and pilot plan* (on your own)\n\nThis read has **no** prompt panel—go to those items in the list."
+        "body": "Render builds and runs your API and static site. Set `healthCheckPath`, build commands, and env vars in the dashboard.\n\n- **Local stage:** Git and Docker labs on the ticketing app (with tutor)\n- **Cloud stage:** Render POC and production checklist (later)\n\nThis read has **no** prompt panel—go to the practise items in the list."
       }
     ]
   },
@@ -53,34 +53,34 @@
     "sections": [
       {
         "heading": "Overview",
-        "body": "Note Todo vs Customer support ticketing system URLs, known limits, and what you would harden next. Submit assignment evidence to your instructor."
+        "body": "Note customer support ticketing system URLs, known limits, and what you would harden next. Submit assignment evidence to your instructor."
       }
     ]
   },
   "deployment/staging-checklist-and-pilot-plan": {
-    "summary": "Assignment: Customer support ticketing system local → Docker → Render (solo).",
+    "summary": "Assignment: Customer support ticketing system local → Docker (solo).",
     "sections": [
       {
-        "heading": "Skills from Todo Lab 13",
-        "body": "Same sequence you did with your tutor—now apply it to your ticketing app from the labs. Prompts are in the Assignment panel at the bottom of this page."
+        "heading": "Skills from the deploy labs",
+        "body": "Same sequence you did with your tutor—now apply it to your ticketing app from the labs. Steps are in the Assignment panel at the bottom of this page."
       }
     ],
     "typeExtras": {
       "objectives": [
-        "End-to-end deploy evidence for Customer support ticketing system pilot."
+        "End-to-end local deploy evidence for Customer support ticketing system pilot."
       ]
     }
   },
   "deployment/recap-poc-to-production": {
-    "summary": "Turn Todo POC lessons into a production plan for Customer support ticketing system.",
+    "summary": "Turn local and POC lessons into a production plan for Customer support ticketing system.",
     "sections": [
       {
         "heading": "Overview",
-        "body": "Review pilot feedback from Stage 7. List what must change before real store users: secrets, logging, errors, rollback."
+        "body": "Review pilot feedback from earlier deploy work. List what must change before real store users: secrets, logging, errors, rollback."
       },
       {
         "heading": "Path",
-        "body": "**Reads** = production concepts for Customer support ticketing system. **Labs 7A–7B** = Todo production config and runbook **with tutor**. **Assignment** = Customer support ticketing system rollout checklist **on your own**."
+        "body": "**Reads** = production concepts for Customer support ticketing system. **Labs** = production config and runbook **with tutor**. **Assignment** = ticketing rollout checklist **on your own**."
       }
     ],
     "typeExtras": {
@@ -127,11 +127,11 @@
     }
   },
   "deployment/lab-7a-production-deployment": {
-    "summary": "Tutored lab: Todo production Render config (panel below).",
+    "summary": "Tutored lab: ticketing production Render config (panel below).",
     "sections": [
       {
         "heading": "Overview",
-        "body": "You hardened Todo on Render in Stage 7. Here you add production rules: render.yaml, secret handling, CORS."
+        "body": "You ran the customer support ticketing system locally. Here you add production rules: render.yaml, secret handling, CORS."
       }
     ],
     "typeExtras": {
@@ -164,11 +164,11 @@
     "sections": [
       {
         "heading": "What you deliver",
-        "body": "Deployment evidence, logging notes, and a one-page runbook for Customer support ticketing system (not Todo filenames)."
+        "body": "Deployment evidence, logging notes, and a one-page runbook for Customer support ticketing system services and URLs."
       },
       {
-        "heading": "Skills from Todo",
-        "body": "Copy the structure from Lab 14, but every step names Customer support ticketing system services, URLs, and env vars."
+        "heading": "Skills from the production labs",
+        "body": "Copy the structure from the production lab, but every step names Customer support ticketing system services, URLs, and env vars."
       },
       {
         "heading": "Due",

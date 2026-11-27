@@ -81,7 +81,7 @@
     ],
     "typeExtras": {
       "objectives": [
-        "Transfer the Todo BRD structure to Customer support ticketing system without copying Todo features.",
+        "Keep a clear BRD structure for the customer support ticketing system (headings, FRs, acceptance criteria).",
         "Cover staff vs admin and triage in requirements."
       ]
     }

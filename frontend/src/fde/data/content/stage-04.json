@@ -72,13 +72,13 @@
     "sections": [
       {
         "heading": "Before you start",
-        "body": "Complete Todo UI lab. Reuse heading discipline; content must be Customer support ticketing system chat (roles, citations, escalate). Prompts are in the Assignment panel at the bottom of this page."
+        "body": "Complete the UI labs in this stage first. Keep the same heading discipline in the assignment; content must cover customer support ticketing screens (roles, login, list, create, escalate). Steps are in the Assignment panel at the bottom of this page."
       }
     ],
     "typeExtras": {
       "objectives": [
-        "Describe Customer support ticketing system chat, roles, citations, and escalation in a UI brief.",
-        "Keep headings consistent with the Todo lab discipline."
+        "Describe customer support ticketing screens, roles, and escalation in a UI brief.",
+        "Keep headings consistent with the stage lab discipline."
       ]
     }
   },

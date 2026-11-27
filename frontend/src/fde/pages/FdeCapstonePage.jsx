@@ -6,49 +6,103 @@ import ProgressBar from '../components/ProgressBar'
 import { useFdeProgress } from '../context/FdeProgressContext'
 import { getAllItems, getProgressKey, getRoadmapData, getStage } from '../lib/stages.ts'
 
-const MODULE_META = [
-  { slug: 'module-1-fullstack-commerce', color: '#3aa6ff' },
-  { slug: 'module-2-multi-agent-store-assistant', color: '#a074ff' },
-  { slug: 'module-3-agentic-rag-product-manuals', color: '#ff9a2f' },
-  { slug: 'module-4-deployment-and-demo', color: '#27d3e0' },
-]
+function CapstoneProjectCard({ project }) {
+  const { doneKeys } = useFdeProgress()
+  const stage = getStage(project.startStageSlug)
+  const items = useMemo(() => (stage ? getAllItems(stage) : []), [stage])
+  const doneCount = items.filter((item) =>
+    doneKeys.includes(getProgressKey(project.startStageSlug, item.slug))
+  ).length
+  const percent = items.length ? Math.round((doneCount / items.length) * 100) : 0
+  const startUrl = `/roadmap/fde/item/${project.startStageSlug}/${project.startItemSlug}`
 
-const TECH = ['React', 'FastAPI', 'PostgreSQL', 'LangGraph', 'ChromaDB', 'Langfuse']
+  return (
+    <section
+      className="fde-glow-card rounded-xl border border-[var(--fde-bd)] p-6 flex flex-col h-full"
+      style={{
+        '--fde-accent': project.color,
+        borderLeftWidth: 4,
+        borderLeftColor: project.color,
+      }}
+    >
+      <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-wider m-0 text-[var(--fde-mut)]">
+            ~{project.hours} hours · Required
+          </p>
+          <h2 className="text-xl font-bold tracking-tight mt-1 mb-0" style={{ color: project.color }}>
+            {project.title}
+          </h2>
+        </div>
+        <span className="text-xs tabular-nums text-[var(--fde-mut)]">
+          {doneCount}/{items.length} items
+        </span>
+      </div>
+      <p className="text-sm leading-relaxed text-[var(--fde-mut)] m-0 mb-4">{project.intro}</p>
+      <div className="flex flex-wrap gap-1.5 mb-4">
+        {project.stack.map((t) => (
+          <span
+            key={t}
+            className="text-[10px] font-medium px-2 py-0.5 rounded bg-[var(--fde-bg)] border border-[var(--fde-bd)] text-[var(--fde-mut)]"
+          >
+            {t}
+          </span>
+        ))}
+      </div>
+      <ProgressBar percent={percent} className="mb-4" />
+      <ol className="list-decimal pl-5 space-y-1.5 text-sm text-[var(--fde-tx)] mb-5 flex-1">
+        {project.deliverables.map((d) => (
+          <li key={d} className="pl-0.5 leading-snug text-[var(--fde-mut)]">
+            {d}
+          </li>
+        ))}
+      </ol>
+      <ul className="list-none p-0 m-0 space-y-1.5 mb-5 max-h-48 overflow-y-auto fde-scrollbar">
+        {items.map((item) => (
+          <ItemLink key={item.slug} stageSlug={project.startStageSlug} item={item} accent={project.color} />
+        ))}
+      </ul>
+      <Link
+        to={startUrl}
+        className="inline-flex justify-center text-sm font-semibold px-4 py-2.5 rounded-lg border transition-colors mt-auto"
+        style={{
+          borderColor: `${project.color}66`,
+          color: project.color,
+          background: `${project.color}12`,
+        }}
+      >
+        {doneCount === 0 ? 'Start project →' : 'Open overview →'}
+      </Link>
+    </section>
+  )
+}
 
 export default function FdeCapstonePage() {
-  const { capstone } = getRoadmapData()
-  const { doneKeys, isDone } = useFdeProgress()
-  const capstoneStage = getStage('capstone-fde')
-
-  const allItems = useMemo(() => {
-    return capstoneStage ? getAllItems(capstoneStage) : []
-  }, [capstoneStage])
-
-  const totalCapstoneItems = allItems.length
-
-  const completedCapstoneItems = useMemo(
-    () => allItems.filter((item) => doneKeys.includes(getProgressKey('capstone-fde', item.slug))).length,
-    [allItems, doneKeys]
-  )
-
-  const capstonePercent =
-    totalCapstoneItems > 0 ? Math.round((completedCapstoneItems / totalCapstoneItems) * 100) : 0
-
-  const nextItem = useMemo(() => {
-    return allItems.find((it) => !isDone('capstone-fde', it.slug)) || allItems[0]
-  }, [allItems, isDone])
-
-  const startUrl = nextItem
-    ? `/roadmap/fde/item/capstone-fde/${nextItem.slug}`
-    : `/roadmap/fde/item/capstone-fde/${capstone.startItemSlug}`
+  const data = getRoadmapData()
+  const { capstone, capstones } = data
+  const projects = capstones?.length
+    ? capstones
+    : [
+        {
+          id: 'ecommerce',
+          title: 'E-commerce Fullstack Agentic RAG',
+          hours: 10,
+          intro: capstone.intro,
+          stack: ['React', 'FastAPI', 'PostgreSQL', 'LangGraph', 'ChromaDB'],
+          color: '#27d3e0',
+          startStageSlug: capstone.startStageSlug,
+          startItemSlug: capstone.startItemSlug,
+          deliverables: capstone.deliverables,
+        },
+      ]
 
   return (
     <>
       <Helmet>
-        <title>E-commerce Fullstack Agentic RAG Capstone (10h) · GNANAM AI</title>
+        <title>Capstone projects · GNANAM AI</title>
         <meta
           name="description"
-          content="One integrated e-commerce capstone: full-stack commerce, multi-agent assistant, agentic RAG with ChromaDB, and deployment."
+          content="Two FDE capstones: e-commerce Fullstack Agentic RAG and MCP-based full-stack trip planner with step-by-step submission requirements."
         />
       </Helmet>
 
@@ -57,136 +111,38 @@ export default function FdeCapstonePage() {
           Roadmap
         </Link>
         <span aria-hidden className="opacity-50">/</span>
-        <span className="text-[var(--fde-tx)] font-medium">Capstone</span>
+        <span className="text-[var(--fde-tx)] font-medium">Capstones</span>
       </nav>
 
-      <header className="mb-8">
+      <header className="mb-10">
         <p className="fde-eyebrow m-0 text-xs font-semibold uppercase tracking-wider text-[#27d3e0]">
-          Section 3 · 10 Hours
+          {capstone.title}
         </p>
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight mt-2 mb-3">
-          E-commerce Fullstack Agentic RAG
+          Two capstone projects
         </h1>
         <p className="text-base sm:text-lg leading-relaxed text-[var(--fde-mut)] max-w-3xl m-0">
           {capstone.intro}
         </p>
-
         <div className="flex flex-wrap gap-2 mt-5">
           <span className="text-xs font-medium border border-[var(--fde-bd)] rounded-full px-3 py-1 text-[var(--fde-mut)] bg-[var(--fde-card)]">
-            1 Integrated project
+            10 hours total (~5h each)
           </span>
           <span className="text-xs font-medium border border-[var(--fde-bd)] rounded-full px-3 py-1 text-[var(--fde-mut)] bg-[var(--fde-card)]">
-            10 Hours Total
+            Both required for submission
           </span>
-        </div>
-
-        <div className="flex flex-wrap gap-1.5 mt-4">
-          {TECH.map((t) => (
-            <span
-              key={t}
-              className="text-[11px] font-medium px-2 py-0.5 rounded bg-[var(--fde-bg)] border border-[var(--fde-bd)] text-[var(--fde-mut)]"
-            >
-              {t}
-            </span>
-          ))}
         </div>
       </header>
 
-      <div className="rounded-xl border border-[var(--fde-bd)] bg-[var(--fde-card)] px-5 py-4 mb-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-2.5">
-          <p className="text-sm m-0 tabular-nums">
-            <span className="font-semibold text-[var(--fde-tx)]">
-              {completedCapstoneItems}/{totalCapstoneItems} modules done
-            </span>
-            <span className="text-[var(--fde-mut)]"> · {capstonePercent}% completed</span>
-          </p>
-          <Link
-            to={startUrl}
-            className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--fde-bd)] hover:border-[#27d3e0] text-[#27d3e0] bg-[var(--fde-bg)] transition-colors"
-          >
-            {completedCapstoneItems === 0
-              ? 'Start Module 1 →'
-              : completedCapstoneItems >= totalCapstoneItems
-              ? 'Review modules →'
-              : 'Continue next module →'}
-          </Link>
-        </div>
-        <ProgressBar percent={capstonePercent} />
-      </div>
-
-      <div className="space-y-6 mb-12">
-        {MODULE_META.map((meta, index) => {
-          const item = allItems.find((i) => i.slug === meta.slug)
-          if (!item) return null
-          const done = isDone('capstone-fde', item.slug)
-
-          return (
-            <section
-              key={meta.slug}
-              id={`capstone-module-${index + 1}`}
-              className="border border-[var(--fde-bd)] border-l-4 rounded-xl px-5 py-6 sm:px-7 bg-[var(--fde-card)] scroll-mt-28"
-              style={{ borderLeftColor: meta.color }}
-            >
-              <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 mb-4">
-                <div>
-                  <span
-                    className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border"
-                    style={{ color: meta.color, borderColor: meta.color }}
-                  >
-                    Module {index + 1}
-                  </span>
-                  <h2 className="text-xl font-bold tracking-tight mt-2 m-0" style={{ color: meta.color }}>
-                    {item.title.replace(/^Module \d+: /, '')}
-                  </h2>
-                </div>
-                {done && (
-                  <span className="text-xs font-medium text-[#35d49a]">✓ Marked done</span>
-                )}
-              </div>
-              <ul className="list-none p-0 m-0 space-y-1.5">
-                <ItemLink stageSlug="capstone-fde" item={item} accent={meta.color} />
-              </ul>
-            </section>
-          )
-        })}
-      </div>
-
-      <section
-        className="border border-[var(--fde-bd)] border-l-4 rounded-xl px-5 py-6 sm:px-7 bg-[var(--fde-card)] mb-10"
-        style={{ borderLeftColor: '#27d3e0' }}
-      >
-        <h2 className="text-lg font-bold tracking-tight mb-4">Module overview</h2>
-        <ol className="list-decimal pl-5 space-y-2.5 text-[0.9375rem] leading-relaxed marker:font-semibold marker:text-[#27d3e0]">
-          {capstone.deliverables.map((d) => (
-            <li key={d} className="pl-1 text-[var(--fde-tx)]">
-              {d}
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <h2 className="text-xl font-bold tracking-tight mb-4">Engineering themes</h2>
-      <div className="grid gap-3 sm:grid-cols-2 mb-10">
-        {capstone.strongWork.map((block) => (
-          <div
-            key={block.title}
-            className="border border-[var(--fde-bd)] rounded-lg px-5 py-4 bg-[var(--fde-card)]"
-          >
-            <h3 className="text-[0.9375rem] font-semibold mb-1.5 text-[var(--fde-tx)]">{block.title}</h3>
-            <p className="text-sm leading-relaxed text-[var(--fde-mut)] m-0">{block.body}</p>
-          </div>
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-12">
+        {projects.map((project) => (
+          <CapstoneProjectCard key={project.id} project={project} />
         ))}
       </div>
 
-      <div className="pt-6 border-t border-[var(--fde-bd)] flex flex-wrap items-center justify-between gap-4">
+      <div className="pt-6 border-t border-[var(--fde-bd)]">
         <Link to="/roadmap/fde" className="text-sm text-[var(--fde-mut)] hover:text-[var(--fde-tx)]">
           ← Back to full roadmap
-        </Link>
-        <Link
-          to={startUrl}
-          className="inline-block text-sm border border-[var(--fde-bd)] rounded-lg px-5 py-2.5 bg-[var(--fde-card)] hover:border-[#27d3e0] font-medium text-[var(--fde-tx)]"
-        >
-          Open next module →
         </Link>
       </div>
     </>

@@ -49,7 +49,7 @@ export default function FdeItemPage() {
     'cloud-deployment',
     'enterprise-ai-fde',
   ])
-  const capstoneStage = stageSlug === 'capstone-fde'
+  const capstoneStage = stageSlug === 'capstone-fde' || stageSlug === 'capstone-trip-planner'
   const hideItemExtras = foundationStage || customerStageSlugs.has(stageSlug) || capstoneStage
   const foundationPractise =
     foundationStage && (item.type === 'lab' || item.type === 'assignment')

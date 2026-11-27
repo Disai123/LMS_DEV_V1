@@ -88,14 +88,14 @@
     "summary": "Assignment: Customer support ticketing system local run + TEST-PLAN.md.",
     "sections": [
       {
-        "heading": "Skills from Todo labs 11–12",
-        "body": "You built Todo API + UI with tutor. Repeat README-RUN and tests for Customer support ticketing system, solo panel below."
+        "heading": "Skills from the frontend and backend labs",
+        "body": "You built the ticketing UI and API in the tutored labs. Write README-RUN and a short test plan for the same customer support ticketing system in the assignment panel below."
       }
     ],
     "typeExtras": {
       "objectives": [
-        "Local run and manual test plan for Customer support ticketing system.",
-        "Same loop as Todo, different app."
+        "Local run and manual test plan for the customer support ticketing system.",
+        "Same app as the labs—extend it with clear run and test notes."
       ]
     }
   },

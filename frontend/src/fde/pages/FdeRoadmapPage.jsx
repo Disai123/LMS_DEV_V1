@@ -202,7 +202,7 @@ export default function FdeRoadmapPage() {
           label="The journey"
           title="Four sections,"
           emphasis="one path"
-          description="60 hours · one ticketing app through local Docker, AI, guardrails, and Render · then the capstone"
+          description="60 hours · ticketing app through Render · then two capstones (~5h each)"
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
           {sections.map(({ key, label, detail, style, stages }) => {
@@ -330,9 +330,9 @@ export default function FdeRoadmapPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8 items-center relative z-[1]">
           <div>
             <FdeSectionHeader
-              label="Capstone"
-              title="E-commerce Fullstack"
-              emphasis="Agentic RAG"
+              label="Capstones"
+              title="Two projects,"
+              emphasis="10 hours"
               description={data.capstone.intro}
               className="!mb-6"
             />
@@ -340,30 +340,36 @@ export default function FdeRoadmapPage() {
               to="/roadmap/fde/capstone"
               className="group inline-flex items-center gap-3 bg-amber-400 text-slate-900 font-bold text-base px-7 py-4 rounded-xl hover:bg-amber-300 transition-all shadow-lg shadow-amber-400/20"
             >
-              View capstone brief
+              View both capstones
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden />
             </Link>
           </div>
           <ol className="list-none p-0 m-0 space-y-2.5">
-            {data.capstone.deliverables.map((d, i) => {
-              const [head, ...rest] = d.split('—')
-              return (
+            {(data.capstones?.length ? data.capstones : [{ title: 'Capstone', intro: data.capstone.intro }]).map(
+              (proj, i) => (
                 <li
-                  key={d}
+                  key={proj.id || proj.title}
                   className="flex gap-3 items-start rounded-lg border border-[var(--fde-bd)] bg-[var(--fde-bg)]/70 px-4 py-3"
                 >
-                  <span className="shrink-0 w-7 h-7 rounded-full bg-[#27d3e0]/15 text-[#27d3e0] text-xs font-bold flex items-center justify-center tabular-nums">
+                  <span
+                    className="shrink-0 w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center tabular-nums"
+                    style={{
+                      background: `${proj.color || '#27d3e0'}22`,
+                      color: proj.color || '#27d3e0',
+                    }}
+                  >
                     {i + 1}
                   </span>
                   <span className="text-sm leading-snug">
-                    <span className="font-semibold text-[var(--fde-tx)]">{head.replace(/^Module \d+:\s*/, '').trim()}</span>
-                    {rest.length > 0 && (
-                      <span className="block text-xs text-[var(--fde-mut)] mt-0.5">{rest.join('—').trim()}</span>
-                    )}
+                    <span className="font-semibold text-[var(--fde-tx)]">{proj.title}</span>
+                    <span className="block text-xs text-[var(--fde-mut)] mt-0.5">
+                      {proj.intro}
+                      {proj.hours != null ? ` · ~${proj.hours}h` : ''}
+                    </span>
                   </span>
                 </li>
               )
-            })}
+            )}
           </ol>
         </div>
       </section>

@@ -1,5 +1,5 @@
 import roadmapData from '../data/stages.json'
-import { ASK_IT_PLAIN, READ_CONNECT, READ_FIT_HEADING, TODO_PLAIN } from './fdeNarrative'
+import { ASK_IT_PLAIN, READ_CONNECT, READ_FIT_HEADING } from './fdeNarrative'
 
 export type ItemType = 'read' | 'lab' | 'interview' | 'project' | 'assignment' | 'capstone'
 
@@ -41,6 +41,17 @@ export interface RoadmapData {
     startStageSlug: string
     startItemSlug: string
   }
+  capstones?: {
+    id: string
+    title: string
+    hours: number
+    intro: string
+    stack: string[]
+    color: string
+    startStageSlug: string
+    startItemSlug: string
+    deliverables: string[]
+  }[]
   stages: Stage[]
 }
 
@@ -67,14 +78,14 @@ export interface CurriculumEntry {
 const data = roadmapData as RoadmapData
 
 const FOUNDATION_STAGE_SLUGS = new Set(['software-engineering', 'ai-engineering'])
-const CAPSTONE_STAGE_SLUG = 'capstone-fde'
+const CAPSTONE_STAGE_SLUGS = new Set(['capstone-fde', 'capstone-trip-planner'])
 
 function isFoundationStage(stageSlug: string): boolean {
   return FOUNDATION_STAGE_SLUGS.has(stageSlug)
 }
 
 function isCapstoneStage(stageSlug: string): boolean {
-  return stageSlug === CAPSTONE_STAGE_SLUG
+  return CAPSTONE_STAGE_SLUGS.has(stageSlug)
 }
 const contentModules = import.meta.glob('../data/content/*.json', { eager: true }) as Record<
   string,
@@ -176,7 +187,7 @@ function defaultContent(stage: Stage, item: RoadmapItem): ItemContent {
     if (isCapstoneStage(stage.slug)) {
       sections.push({
         heading: 'Overview',
-        body: `${summary}\n\nThis module is part of the single e-commerce Fullstack Agentic RAG capstone. Use the sections below: what we will do and what you will learn.`,
+        body: `${summary}\n\nCapstone overview — read the context below, then open the matching **Assignment** for numbered build steps.`,
       })
     } else if (foundation) {
       sections.push(
